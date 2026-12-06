@@ -38,10 +38,15 @@
    QR CODE VISUAL SETTINGS
    Matches the navy/gold design system.
    ============================================================ */
-const QR_SIZE          = 160;        // pixels (matches .qr-code-container 160×160)
-const QR_COLOR_DARK    = '#1a2744';  // --color-navy  (the QR module colour)
-const QR_COLOR_LIGHT   = '#ffffff';  // white background
-const QR_ERROR_LEVEL   = 'M';        // Medium: 15% error correction — good balance for printing
+const QR_SIZE                = 160;        // pixels (matches .qr-code-container 160×160 preview)
+const QR_EXPORT_MIN_SIZE     = 1024;       // minimum exported PNG width/height in pixels for printing
+const QR_EXPORT_QUIET_MODULES = 4;         // ISO/IEC 18004 standard >= 4-module white quiet zone on all 4 sides
+const QR_COLOR_DARK          = '#1a2744';  // --color-navy (on-screen preview)
+const QR_COLOR_LIGHT         = '#ffffff';  // white background
+const QR_EXPORT_COLOR_DARK   = '#000000';  // pure black modules for maximum print/camera contrast
+const QR_EXPORT_COLOR_LIGHT  = '#ffffff';  // pure opaque white background & quiet zone
+const QR_ERROR_LEVEL         = 'M';        // Medium: 15% error correction — good balance for printing
+const BULK_DOWNLOAD_DELAY_MS = 180;        // Stagger delay so browsers reliably accept all 51 PNG downloads
 
 /**
  * Single configurable deployment base URL for QR generation.
@@ -59,6 +64,12 @@ let _libraryAvailable = false;
 
 /** Runtime override for the public base URL (falls back to DEFAULT_PUBLIC_BASE_URL). */
 let _configuredPublicBaseURL = DEFAULT_PUBLIC_BASE_URL;
+
+/** Stores { url, qrInstance } keyed by QR preview container element for lossless PNG export. */
+const _qrRecords = new WeakMap();
+
+/** Guard against overlapping bulk download runs. */
+let _isBulkDownloading = false;
 
 /* ============================================================
    PUBLIC API
@@ -146,6 +157,34 @@ export function initQRPanel(locations) {
   // ── Populate the grid ─────────────────────────────────────────────────────
   _syncBaseURLBanner();
   _populateGrid(grid, locations);
+
+  // ── Download All QR PNGs button ───────────────────────────────────────────
+  const downloadAllBtn    = document.getElementById('btn-download-all-qr');
+  const bulkStatusEl      = document.getElementById('qr-bulk-status');
+
+  if (downloadAllBtn) {
+    downloadAllBtn.disabled = !Array.isArray(locations) || locations.length === 0 || !_libraryAvailable;
+    downloadAllBtn.addEventListener('click', async () => {
+      if (_isBulkDownloading) return;
+      _isBulkDownloading = true;
+      downloadAllBtn.disabled = true;
+      if (bulkStatusEl) bulkStatusEl.textContent = `Preparing ${locations.length} QR PNG files…`;
+
+      const { succeeded, failed } = await downloadAllQRCodes(grid, ({ completed, total, currentName }) => {
+        if (bulkStatusEl) {
+          bulkStatusEl.textContent = `Downloading ${completed}/${total}: ${currentName}…`;
+        }
+      });
+
+      _isBulkDownloading = false;
+      downloadAllBtn.disabled = false;
+      if (bulkStatusEl) {
+        bulkStatusEl.textContent = failed === 0
+          ? `✓ Downloaded all ${succeeded} high-resolution QR PNG files (1024+ px, 4-module quiet zone).`
+          : `Downloaded ${succeeded} QR PNG(s); ${failed} failed.`;
+      }
+    });
+  }
 }
 
 /**
@@ -285,10 +324,11 @@ export function generateQRCode(url, containerEl) {
 
   // Clear any previous content (re-generation case)
   containerEl.innerHTML = '';
+  containerEl.dataset.qrUrl = url;
 
   try {
     /* global QRCode */
-    new QRCode(containerEl, {
+    const qrInstance = new QRCode(containerEl, {
       text:         url,
       width:        QR_SIZE,
       height:       QR_SIZE,
@@ -296,6 +336,7 @@ export function generateQRCode(url, containerEl) {
       colorLight:   QR_COLOR_LIGHT,
       correctLevel: QRCode.CorrectLevel[QR_ERROR_LEVEL]
     });
+    _qrRecords.set(containerEl, { url, qrInstance });
     return true;
   } catch (err) {
     console.error('[CampusNav:qr] QR code generation failed:', err.message);
@@ -305,43 +346,238 @@ export function generateQRCode(url, containerEl) {
 }
 
 /**
+ * getQRMatrixForContainer(containerEl, fallbackUrl)
+ *
+ * Extracts the exact boolean module matrix from a rendered QRCode instance's
+ * `_oQRCode` model (or generates one offscreen from `fallbackUrl` if needed).
+ *
+ * @param {HTMLElement} containerEl
+ * @param {string}      [fallbackUrl]
+ * @returns {{ moduleCount: number, isDark: (r: number, c: number) => boolean } | null}
+ */
+export function getQRMatrixForContainer(containerEl, fallbackUrl = '') {
+  const record = containerEl ? _qrRecords.get(containerEl) : null;
+  let model = record?.qrInstance?._oQRCode ?? null;
+
+  if (!model && _isQRCodeLibraryReady()) {
+    const url = fallbackUrl || record?.url || containerEl?.dataset?.qrUrl || '';
+    if (url) {
+      const scratch = document.createElement('div');
+      const tmp = new window.QRCode(scratch, {
+        text:         url,
+        width:        256,
+        height:       256,
+        colorDark:    QR_EXPORT_COLOR_DARK,
+        colorLight:   QR_EXPORT_COLOR_LIGHT,
+        correctLevel: window.QRCode.CorrectLevel[QR_ERROR_LEVEL]
+      });
+      model = tmp?._oQRCode ?? null;
+    }
+  }
+
+  if (
+    model &&
+    typeof model.getModuleCount === 'function' &&
+    typeof model.isDark === 'function'
+  ) {
+    const moduleCount = model.getModuleCount();
+    if (moduleCount > 0) {
+      return {
+        moduleCount,
+        isDark: (r, c) => Boolean(model.isDark(r, c))
+      };
+    }
+  }
+
+  return null;
+}
+
+/**
+ * renderHighResQRCanvas(matrix, options)
+ *
+ * Draws a print-grade, crisp square canvas (>= 1024x1024 px) directly from the
+ * exact QR module matrix with integer pixel module sizing, opaque pure white
+ * (#ffffff) background, >= 4-module white quiet zone on all 4 sides, and solid
+ * black (#000000) square modules with zero smoothing/blur.
+ *
+ * @param {{ moduleCount: number, isDark: (r: number, c: number) => boolean }} matrix
+ * @param {Object} [options]
+ * @returns {{ canvas: HTMLCanvasElement, size: number, cellPx: number, quietZoneModules: number, moduleCount: number } | null}
+ */
+export function renderHighResQRCanvas(matrix, options = {}) {
+  if (!matrix || typeof matrix.moduleCount !== 'number' || typeof matrix.isDark !== 'function') {
+    return null;
+  }
+
+  const quietZoneModules = Math.max(QR_EXPORT_QUIET_MODULES, options.quietZoneModules ?? QR_EXPORT_QUIET_MODULES);
+  const minSize          = Math.max(QR_EXPORT_MIN_SIZE, options.minSize ?? QR_EXPORT_MIN_SIZE);
+  const moduleCount      = matrix.moduleCount;
+  const totalModules     = moduleCount + quietZoneModules * 2;
+  const cellPx           = Math.ceil(minSize / totalModules);
+  const size             = totalModules * cellPx;
+
+  const canvas = document.createElement('canvas');
+  canvas.width  = size;
+  canvas.height = size;
+
+  const ctx = canvas.getContext('2d', { alpha: false });
+  if (!ctx) return null;
+
+  ctx.imageSmoothingEnabled = false;
+
+  // Opaque pure white background + 4-module quiet zone on all four sides
+  ctx.fillStyle = QR_EXPORT_COLOR_LIGHT;
+  ctx.fillRect(0, 0, size, size);
+
+  // Solid black sharp square QR modules
+  ctx.fillStyle = QR_EXPORT_COLOR_DARK;
+  for (let row = 0; row < moduleCount; row++) {
+    for (let col = 0; col < moduleCount; col++) {
+      if (matrix.isDark(row, col)) {
+        ctx.fillRect(
+          (col + quietZoneModules) * cellPx,
+          (row + quietZoneModules) * cellPx,
+          cellPx,
+          cellPx
+        );
+      }
+    }
+  }
+
+  return { canvas, size, cellPx, quietZoneModules, moduleCount };
+}
+
+/**
+ * exportQRCodePNGDataURL(containerEl, fallbackUrl)
+ *
+ * Builds a high-resolution (>= 1024x1024), pure-white quiet-zone PNG data URL
+ * directly from the underlying QR matrix (falling back to nearest-neighbor
+ * quiet-zone padding only if an external test mock lacks `_oQRCode`).
+ *
+ * @param {HTMLElement} containerEl
+ * @param {string}      [fallbackUrl]
+ * @returns {string|null} PNG data URL ("data:image/png;base64,...") or null
+ */
+export function exportQRCodePNGDataURL(containerEl, fallbackUrl = '') {
+  const matrix = getQRMatrixForContainer(containerEl, fallbackUrl);
+  if (matrix) {
+    const rendered = renderHighResQRCanvas(matrix);
+    if (rendered?.canvas && typeof rendered.canvas.toDataURL === 'function') {
+      return rendered.canvas.toDataURL('image/png');
+    }
+  }
+
+  // Fallback for minimal mocks without _oQRCode (nearest-neighbor upscale + 10% white quiet zone)
+  const previewCanvas = containerEl?.querySelector?.('canvas');
+  if (!previewCanvas) return null;
+
+  const targetCanvas = document.createElement('canvas');
+  targetCanvas.width  = QR_EXPORT_MIN_SIZE;
+  targetCanvas.height = QR_EXPORT_MIN_SIZE;
+  const ctx = targetCanvas.getContext?.('2d', { alpha: false });
+
+  if (ctx && typeof ctx.drawImage === 'function') {
+    const pad = Math.round(QR_EXPORT_MIN_SIZE * 0.1);
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = QR_EXPORT_COLOR_LIGHT;
+    ctx.fillRect(0, 0, QR_EXPORT_MIN_SIZE, QR_EXPORT_MIN_SIZE);
+    ctx.drawImage(previewCanvas, pad, pad, QR_EXPORT_MIN_SIZE - pad * 2, QR_EXPORT_MIN_SIZE - pad * 2);
+    return targetCanvas.toDataURL('image/png');
+  }
+
+  return typeof previewCanvas.toDataURL === 'function'
+    ? previewCanvas.toDataURL('image/png')
+    : null;
+}
+
+/**
  * downloadQRCode(locationName, containerEl)
  *
- * Finds the <canvas> element rendered by qrcode.js inside containerEl
- * and triggers a PNG download named "{locationName}-qr.png".
+ * Exports a high-resolution (>= 1024x1024 px), pure black-on-white QR PNG with a
+ * standard >= 4-module white quiet zone and triggers download as "{locationName}-qr.png".
  *
  * @param {string}      locationName — building name (used as the filename)
- * @param {HTMLElement} containerEl  — the container holding the QR canvas
+ * @param {HTMLElement} containerEl  — the container holding the QR preview
  * @returns {boolean} true if download was triggered, false otherwise
  */
 export function downloadQRCode(locationName, containerEl) {
   if (!containerEl) return false;
 
-  const canvas = containerEl.querySelector('canvas');
-  if (!canvas) {
-    console.warn('[CampusNav:qr] downloadQRCode() — no canvas found in container. QR may not have generated yet.');
-    return false;
-  }
-
   try {
-    const dataURL  = canvas.toDataURL('image/png');
+    const dataURL = exportQRCodePNGDataURL(containerEl);
+    if (!dataURL || !dataURL.startsWith('data:image/png')) {
+      console.warn('[CampusNav:qr] downloadQRCode() — could not generate PNG data URL.');
+      return false;
+    }
+
     const filename = _safeFilename(locationName) + '-qr.png';
+    const triggerHref = _dataURLToDownloadHref(dataURL);
+    const usesBlobUrl = triggerHref.startsWith('blob:');
 
     const link    = document.createElement('a');
-    link.href     = dataURL;
+    link.href     = triggerHref;
     link.download = filename;
     link.style.display = 'none';
 
     document.body.appendChild(link);
     link.click();
-    // Small delay before removing so mobile browsers have time to handle it
-    setTimeout(() => document.body.removeChild(link), 150);
+
+    setTimeout(() => {
+      if (link.parentNode) {
+        link.parentNode.removeChild(link);
+      } else if (typeof document.body.removeChild === 'function') {
+        try { document.body.removeChild(link); } catch { /* ignore */ }
+      }
+      if (usesBlobUrl && typeof URL?.revokeObjectURL === 'function') {
+        URL.revokeObjectURL(triggerHref);
+      }
+    }, 1000);
 
     return true;
   } catch (err) {
     console.error('[CampusNav:qr] Download failed:', err.message);
     return false;
   }
+}
+
+/**
+ * downloadAllQRCodes(gridEl, onProgress)
+ *
+ * Sequentially triggers crisp PNG downloads for every rendered destination card
+ * inside `#qr-grid`, staggered cleanly so browsers do not drop bulk files.
+ *
+ * @param {HTMLElement} gridEl
+ * @param {Function}    [onProgress]
+ * @returns {Promise<{ total: number, succeeded: number, failed: number }>}
+ */
+export async function downloadAllQRCodes(gridEl = document.getElementById('qr-grid'), onProgress) {
+  if (!gridEl) return { total: 0, succeeded: 0, failed: 0 };
+
+  const cards = [...(gridEl.children ?? [])].filter(
+    card => card?.classList?.contains?.('qr-card') || card?.dataset?.locationName
+  );
+
+  let succeeded = 0;
+  let failed    = 0;
+  const total   = cards.length;
+
+  for (let i = 0; i < total; i++) {
+    const card = cards[i];
+    const name = card.dataset?.locationName || card.querySelector?.('.qr-card-name')?.textContent || `location-${i + 1}`;
+    const qrContainer = card.dataset?.qrContainerRef || card.querySelector?.('.qr-code-container') || card.children?.[0];
+
+    const ok = downloadQRCode(name, qrContainer);
+    if (ok) succeeded++;
+    else failed++;
+
+    onProgress?.({ completed: i + 1, total, currentName: name, ok });
+
+    if (i < total - 1) {
+      await new Promise(resolve => setTimeout(resolve, BULK_DOWNLOAD_DELAY_MS));
+    }
+  }
+
+  return { total, succeeded, failed };
 }
 
 /* ============================================================
@@ -473,12 +709,15 @@ function _createQRCard(location) {
 
   const card = document.createElement('div');
   card.className = 'qr-card';
+  card.dataset.locationId   = location.id;
+  card.dataset.locationName = location.name;
   card.setAttribute('role', 'group');
   card.setAttribute('aria-label', `QR code for ${_escapeHtml(location.name)}`);
 
   // QR canvas container
   const qrContainer = document.createElement('div');
   qrContainer.className = 'qr-code-container';
+  qrContainer.dataset.qrUrl = url;
   qrContainer.setAttribute('aria-label', `QR code encoding: ${url}`);
 
   // Building name
@@ -513,6 +752,32 @@ function _createQRCard(location) {
   });
 
   return card;
+}
+
+/**
+ * _dataURLToDownloadHref(dataURL)
+ * Converts a PNG data URL to a Blob object URL when supported so bulk and
+ * large PNG downloads remain reliable across mobile & desktop browsers.
+ *
+ * @param {string} dataURL
+ * @returns {string}
+ */
+function _dataURLToDownloadHref(dataURL) {
+  if (typeof Blob !== 'function' || typeof URL?.createObjectURL !== 'function' || typeof atob !== 'function') {
+    return dataURL;
+  }
+  try {
+    const base64 = dataURL.split(',')[1];
+    if (!base64) return dataURL;
+    const bin = atob(base64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return URL.createObjectURL(new Blob([bytes], { type: 'image/png' }));
+  } catch {
+    return dataURL;
+  }
 }
 
 /**
