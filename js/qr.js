@@ -45,11 +45,10 @@ const QR_ERROR_LEVEL   = 'M';        // Medium: 15% error correction — good ba
 
 /**
  * Single configurable deployment base URL for QR generation.
- * Leave empty ('') to derive from window.location automatically, or set to
- * your deployed GitHub Pages URL before publishing (e.g.:
- * 'https://username.github.io/Campus-Navigation-System/').
+ * Points to the deployed GitHub Pages website so printed QR codes always
+ * resolve publicly, even if inspected or downloaded while testing locally.
  */
-export const DEFAULT_PUBLIC_BASE_URL = '';
+export const DEFAULT_PUBLIC_BASE_URL = 'https://namithahemanth.github.io/Campus-Navigation-System/';
 
 /* ============================================================
    PRIVATE STATE
