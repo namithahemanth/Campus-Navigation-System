@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Background circle in navy (#1a2744) -->
+  <circle cx="16" cy="16" r="16" fill="#1a2744"/>
+  <!-- Outer ring of map-pin in gold (#c9a84c) -->
+  <circle cx="16" cy="14" r="7" fill="none" stroke="#c9a84c" stroke-width="2"/>
+  <!-- Centre dot -->
+  <circle cx="16" cy="14" r="2.5" fill="#c9a84c"/>
+  <!-- Pin tail pointing downward -->
+  <path d="M16 21 L13 28 L16 26 L19 28 Z" fill="#c9a84c"/>
+</svg>

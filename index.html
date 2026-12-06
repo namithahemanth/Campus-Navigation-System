@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       Campus Navigation System
+       GSSS Institute of Engineering and Technology for Women
+       Mysuru, Karnataka
+       ============================================================
+       All eight sub-tasks complete.
+       Serve via VS Code Live Server — do not open as file://
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+        content="Interactive campus navigation system for GSSS Institute of Engineering and Technology for Women, Mysuru." />
+  <title>Campus Navigation — GSSSIETW for Women, Mysuru</title>
+
+  <!-- Mobile browser chrome colour (navy) -->
+  <meta name="theme-color" content="#1a2744" />
+
+  <!-- Favicon — navy circle with gold map-pin icon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+  <!-- Google Fonts: Poppins for headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet" />
+
+  <!-- Leaflet.js CSS — interactive map styles (Sub-Task 3) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Application CSS files — load order matters -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/map.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER — College branding, app title, top navigation
+  ============================================================ -->
+  <header class="app-header" role="banner">
+    <div class="header-brand">
+      <!-- College logo placeholder — replace with actual logo file in assets/images/ -->
+      <div class="header-logo" aria-hidden="true">
+        <span class="logo-icon">🎓</span>
+      </div>
+      <div class="header-titles">
+        <span class="header-college-name">GSSS Institute of Engineering &amp; Technology for Women</span>
+        <span class="header-app-title">Campus Navigation System</span>
+      </div>
+    </div>
+
+    <nav class="header-actions" aria-label="Application controls">
+      <button class="btn btn-outline-gold btn-demo-mode" id="btn-demo-mode"
+              aria-pressed="false" aria-label="Start guided project demonstration">
+        <span aria-hidden="true">▶</span> Demo Mode
+      </button>
+      <!-- QR Code admin panel button (Sub-Task 7) -->
+      <button class="btn btn-outline-gold" id="btn-qr-panel" aria-label="Open QR Code administration panel">
+        <span aria-hidden="true">⬛</span> QR Codes
+      </button>
+      <!-- Mobile menu toggle — shown only on small screens (Sub-Task 8) -->
+      <button class="btn btn-icon" id="btn-mobile-menu" aria-label="Open navigation sidebar" aria-expanded="false">
+        <span class="hamburger-icon" aria-hidden="true">☰</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       MAIN LAYOUT — Sidebar + Map area side by side on desktop
+  ============================================================ -->
+  <div class="app-layout">
+
+    <!-- ----------------------------------------------------------
+         SIDEBAR — Search, categories, navigation panel
+    ---------------------------------------------------------- -->
+    <aside class="app-sidebar" id="app-sidebar" role="complementary" aria-label="Campus navigation controls">
+
+      <!-- SEARCH BAR (Sub-Task 4 wires this up) -->
+      <section class="sidebar-section" aria-labelledby="search-heading">
+        <h2 class="sidebar-heading" id="search-heading">Find a Location</h2>
+        <div class="search-bar-wrapper">
+          <label for="search-input" class="visually-hidden">Search campus buildings and facilities</label>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search buildings, labs, canteen…"
+            aria-label="Search campus buildings and facilities"
+            autocomplete="off"
+            disabled
+          />
+          <span class="search-icon" aria-hidden="true">🔍</span>
+        </div>
+        <div class="search-meta-bar" id="search-meta-bar">
+          <span class="search-count-badge" id="search-count-badge">Loading locations…</span>
+          <button type="button" class="btn-link-clear hidden" id="btn-clear-search" aria-label="Clear search query and category filters">
+            Clear filter
+          </button>
+        </div>
+        <!-- Search results list — populated by search.js in Sub-Task 4 -->
+        <ul class="search-results-list" id="search-results" role="listbox" aria-label="Search results">
+          <!-- Empty state shown until campus data is configured -->
+          <li class="empty-state-message" id="search-empty-state">
+            Campus data not yet configured.<br />
+            <small>See <code>README.md</code> to add building information.</small>
+          </li>
+        </ul>
+      </section>
+
+      <!-- LOCATION CATEGORIES (Sub-Task 4 makes these interactive) -->
+      <section class="sidebar-section" aria-labelledby="categories-heading">
+        <h2 class="sidebar-heading" id="categories-heading">Browse by Category</h2>
+        <div class="category-chips" role="group" aria-label="Filter locations by category">
+
+          <button class="category-chip" data-category="academic" aria-pressed="false" disabled>
+            <span class="chip-icon" aria-hidden="true">🏛️</span>
+            <span class="chip-label">Academic</span>
+          </button>
+
+          <button class="category-chip" data-category="administrative" aria-pressed="false" disabled>
+            <span class="chip-icon" aria-hidden="true">🏢</span>
+            <span class="chip-label">Administrative</span>
+          </button>
+
+          <button class="category-chip" data-category="library" aria-pressed="false" disabled>
+            <span class="chip-icon" aria-hidden="true">📚</span>
+            <span class="chip-label">Library</span>
+          </button>
+
+          <button class="category-chip" data-category="laboratories" aria-pressed="false" disabled>
+            <span class="chip-icon" aria-hidden="true">🔬</span>
+            <span class="chip-label">Laboratories</span>
+          </button>
+
+          <button class="category-chip" data-category="food-refreshments" aria-pressed="false" disabled>
+            <span class="chip-icon" aria-hidden="true">🍽️</span>
+            <span class="chip-label">Food &amp; Refreshments</span>
+          </button>
+
+          <button class="category-chip" data-category="sports-recreation" aria-pressed="false" disabled>
+            <span class="chip-icon" aria-hidden="true">⚽</span>
+            <span class="chip-label">Sports &amp; Recreation</span>
+          </button>
+
+          <button class="category-chip" data-category="hostel" aria-pressed="false" disabled>
+            <span class="chip-icon" aria-hidden="true">🏠</span>
+            <span class="chip-label">Hostel</span>
+          </button>
+
+          <button class="category-chip" data-category="amenities" aria-pressed="false" disabled>
+            <span class="chip-icon" aria-hidden="true">🚿</span>
+            <span class="chip-label">Amenities</span>
+          </button>
+
+          <button class="category-chip" data-category="entrance-parking" aria-pressed="false" disabled>
+            <span class="chip-icon" aria-hidden="true">🚗</span>
+            <span class="chip-label">Entrance &amp; Parking</span>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- NAVIGATION PANEL — Dijkstra route finder (Sub-Task 5) -->
+      <section class="sidebar-section" aria-labelledby="nav-heading">
+        <h2 class="sidebar-heading" id="nav-heading">Get Directions</h2>
+
+        <div class="nav-form">
+          <label class="nav-label" for="nav-origin">From</label>
+          <select id="nav-origin" class="nav-select" disabled aria-label="Starting location">
+            <option value="">— Select starting point —</option>
+          </select>
+
+          <div class="nav-location-controls">
+            <button
+              type="button"
+              class="btn btn-location"
+              id="btn-use-location"
+              disabled
+              aria-label="Use my current GPS location as starting point"
+            >📍 Use My Current Location</button>
+            <button
+              type="button"
+              class="btn btn-location-stop hidden"
+              id="btn-stop-location"
+              aria-label="Stop live GPS location tracking"
+            >⏹ Stop Location Tracking</button>
+          </div>
+          <div class="nav-location-status hidden" id="location-status" aria-live="polite"></div>
+
+          <div class="nav-dest-header">
+            <label class="nav-label" for="nav-destination">To</label>
+            <button type="button" class="btn-swap-route" id="btn-swap-route" disabled
+                    aria-label="Swap starting location and destination" title="Swap From and To">
+              ⇅ Swap
+            </button>
+          </div>
+          <select id="nav-destination" class="nav-select" disabled aria-label="Destination">
+            <option value="">— Select destination —</option>
+          </select>
+
+          <div class="nav-actions">
+            <button class="btn btn-primary" id="btn-find-route" disabled aria-label="Find shortest walking route">
+              Find Route
+            </button>
+            <button class="btn btn-secondary" id="btn-clear-route" disabled aria-label="Clear current route">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Route result — populated by navigation.js in Sub-Task 5 -->
+        <div class="nav-result" id="nav-result" aria-live="polite">
+          <p class="empty-state-message">
+            Add campus data to enable navigation.<br />
+            <small>Navigation requires verified walking paths.</small>
+          </p>
+        </div>
+      </section>
+
+      <!-- DATA ACCURACY & TRANSPARENCY FOOTER -->
+      <section class="sidebar-section sidebar-transparency-section" aria-label="Data accuracy and system notes">
+        <details class="sidebar-transparency-note" id="data-transparency-note">
+          <summary class="transparency-summary">ℹ️ Data Accuracy &amp; System Notes</summary>
+          <ul class="transparency-list">
+            <li><strong>51</strong> destinations, <strong>4</strong> junctions, <strong>60</strong> path edges, and <strong>18</strong> building zones.</li>
+            <li><strong>Estimated routes:</strong> Walking distances and travel times (~60 m/min) are coordinate-derived estimates, not physically surveyed measurements.</li>
+            <li><strong>Approximate zones &amp; indoor links:</strong> Building boundaries are approximate footprints and indoor links are not fully surveyed. Missing descriptions or floors are omitted rather than fabricated.</li>
+            <li><strong>Live GPS:</strong> Opt-in only, client-side only; indoor GPS accuracy may be reduced.</li>
+          </ul>
+        </details>
+      </section>
+
+    </aside><!-- /.app-sidebar -->
+
+    <!-- ----------------------------------------------------------
+         MAP AREA — Leaflet interactive map (Sub-Task 3)
+    ---------------------------------------------------------- -->
+    <main class="app-map-area" role="main" aria-label="Campus map">
+
+      <!-- Map container — Leaflet attaches here in Sub-Task 3 -->
+      <div id="campus-map" class="campus-map" aria-label="Interactive campus map"></div>
+
+      <!-- Focus Campus button — fits map back to campus bounds (Phase 4) -->
+      <button
+        type="button"
+        class="btn-focus-campus hidden"
+        id="btn-focus-campus"
+        aria-label="Fit map view to campus bounds"
+        title="Center map on GSSSIETW campus"
+      >
+        <span aria-hidden="true">⌖</span>
+        <span class="focus-campus-label">Focus Campus</span>
+      </button>
+
+      <!-- Guided Demo Mode floating presenter card -->
+      <aside
+        class="demo-panel hidden"
+        id="demo-panel"
+        role="region"
+        aria-labelledby="demo-step-title"
+        aria-hidden="true"
+      >
+        <div class="demo-panel-header">
+          <div class="demo-panel-meta">
+            <span class="demo-step-badge" id="demo-step-badge">Presentation</span>
+            <span class="demo-step-counter" id="demo-step-counter">Step 1 of 7</span>
+          </div>
+          <button type="button" class="btn btn-icon demo-panel-close" id="btn-demo-close" aria-label="Exit demonstration mode">✕</button>
+        </div>
+        <h3 class="demo-step-title" id="demo-step-title">Campus Navigation Overview</h3>
+        <p class="demo-step-body" id="demo-step-body"></p>
+        <p class="demo-step-note" id="demo-step-note"></p>
+        <div class="demo-step-dots" id="demo-step-dots"></div>
+        <div class="demo-panel-footer">
+          <button type="button" class="btn btn-secondary btn-compact" id="btn-demo-prev">← Previous</button>
+          <button type="button" class="btn btn-secondary btn-compact hidden" id="btn-demo-extra"></button>
+          <div class="demo-footer-right">
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-demo-exit">Exit Demo</button>
+            <button type="button" class="btn btn-primary btn-compact" id="btn-demo-next">Next →</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Map placeholder overlay — visible until campus-data.json is configured -->
+      <div class="map-placeholder-overlay" id="map-placeholder" aria-live="polite">
+        <div class="map-placeholder-card">
+          <div class="placeholder-icon" aria-hidden="true">🗺️</div>
+          <h3 class="placeholder-title">Campus Map Not Yet Configured</h3>
+          <p class="placeholder-body">
+            Building coordinates and walking paths have not been added yet.
+            The interactive map will display here once real campus data is provided.
+          </p>
+          <p class="placeholder-hint">
+            See <code>README.md</code> and <code>data/campus-data.schema.json</code>
+            for instructions on adding campus locations.
+          </p>
+          <div class="placeholder-badge">GSSSIETW for Women · Mysuru, Karnataka</div>
+        </div>
+      </div>
+
+    </main><!-- /.app-map-area -->
+
+  </div><!-- /.app-layout -->
+
+  <!-- ============================================================
+       BUILDING INFO CARD PANEL — Slide-in detail panel (Sub-Task 6)
+       Hidden by default; shown when a marker or result is clicked
+  ============================================================ -->
+  <section
+    class="info-card-panel"
+    id="info-card-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="info-card-title"
+    aria-hidden="true"
+  >
+    <div class="info-card-header">
+      <h2 class="info-card-title" id="info-card-title">Building Information</h2>
+      <button class="btn btn-icon info-card-close" id="btn-close-info-card"
+              aria-label="Close building information panel">✕</button>
+    </div>
+    <!-- Info card body — populated dynamically by ui.js in Sub-Task 6 -->
+    <div class="info-card-body" id="info-card-body">
+      <p class="empty-state-message">Select a location to view details.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       QR CODE ADMIN PANEL — Demonstration feature (Sub-Task 7)
+       Hidden by default; toggled by the "QR Codes" header button
+  ============================================================ -->
+  <section
+    class="qr-panel"
+    id="qr-panel"
+    aria-labelledby="qr-panel-title"
+    aria-hidden="true"
+  >
+    <div class="qr-panel-header">
+      <h2 class="qr-panel-title" id="qr-panel-title">
+        QR Code Generator
+        <span class="demo-badge">Demonstration Feature</span>
+      </h2>
+      <button class="btn btn-icon qr-panel-close" id="btn-close-qr-panel"
+              aria-label="Close QR Code panel">✕</button>
+    </div>
+    <div class="qr-panel-notice" id="qr-panel-notice" role="note">
+      ⚠️ QR codes generated on <strong>localhost</strong> are for <strong>local testing only</strong>.
+      Deploy the application to a stable URL (such as GitHub Pages) or set your public URL below before printing for campus use.
+    </div>
+    <div class="qr-url-config" id="qr-url-config">
+      <label class="qr-url-label" for="qr-base-url-input">Public Base URL (GitHub Pages / Deployed URL):</label>
+      <div class="qr-url-controls">
+        <input
+          type="url"
+          id="qr-base-url-input"
+          class="qr-base-url-input"
+          placeholder="https://your-username.github.io/Campus-Navigation-System/"
+          aria-label="Public base URL for generated QR codes"
+          autocomplete="url"
+        />
+        <button type="button" class="btn btn-secondary btn-compact" id="btn-apply-qr-url">Update QR URLs</button>
+        <button type="button" class="btn btn-secondary btn-compact" id="btn-reset-qr-url">Use Current URL</button>
+      </div>
+      <p class="qr-url-status" id="qr-url-status" aria-live="polite"></p>
+    </div>
+    <!-- QR grid — populated by qr.js in Sub-Task 7 -->
+    <div class="qr-grid" id="qr-grid">
+      <p class="empty-state-message">
+        Add campus data to generate QR codes.<br />
+        <small>QR codes do not require GPS coordinates — only building names and IDs.</small>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCRIPTS — Leaflet, qrcode.js, then application modules
+  ============================================================ -->
+
+  <!-- Leaflet.js interactive map library (Sub-Task 3) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- qrcode.js — client-side QR code generation (Sub-Task 7) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Application entry point — wires all modules together (Sub-Task 2 onwards) -->
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

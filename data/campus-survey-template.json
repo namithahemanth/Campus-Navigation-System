@@ -1,0 +1,307 @@
+{
+  "_INSTRUCTIONS": {
+
+    "PURPOSE": [
+      "This file is a SURVEY TEMPLATE for collecting real campus data for the",
+      "GSSS Institute of Engineering and Technology for Women, Mysuru.",
+      "It is NOT the live data file. Do NOT copy this file over campus-data.json",
+      "until you have physically verified every coordinate and distance on campus."
+    ],
+
+    "HOW_TO_USE_THIS_TEMPLATE": [
+      "STEP 1 — Walk to each building on campus with a smartphone.",
+      "STEP 2 — Stand at the main entrance of the building.",
+      "STEP 3 — Open any GPS app (Google Maps, Maps.me, or your phone's built-in GPS).",
+      "STEP 4 — Record the latitude and longitude shown on screen.",
+      "STEP 5 — Fill in the matching entry in the _SURVEY_LOCATIONS section below.",
+      "STEP 6 — Walk every footpath between connected buildings.",
+      "STEP 7 — Record the walking distance in metres using your GPS app.",
+      "STEP 8 — Fill in the matching entry in the _SURVEY_EDGES section below.",
+      "STEP 9 — Once ALL entries are verified, copy only the locations and edges arrays",
+      "          into campus-data.json (not this file and not the _INSTRUCTIONS block)."
+    ],
+
+    "HOW_TO_GET_GPS_COORDINATES": [
+      "Option A — Google Maps (Android / iPhone):",
+      "  1. Open Google Maps and tap the blue dot that shows your current location.",
+      "  2. At the bottom of the screen, tap 'Your location'.",
+      "  3. The coordinates appear as two numbers like '12.3456, 76.6789'.",
+      "  4. The first number is latitude (lat), the second is longitude (lng).",
+      "",
+      "Option B — Google Maps desktop (while standing at the building):",
+      "  1. Open maps.google.com on a laptop connected to the campus Wi-Fi.",
+      "  2. Right-click the building entrance on the map.",
+      "  3. The first option in the context menu shows the coordinates.",
+      "",
+      "Option C — Any fitness / walking app (Strava, MapMyWalk, etc.):",
+      "  1. Enable GPS and stand at the entrance.",
+      "  2. Check the 'current location' detail screen for lat/lng.",
+      "",
+      "IMPORTANT RULES FOR COORDINATES:",
+      "  - Always stand PHYSICALLY at the building entrance when recording coordinates.",
+      "  - Coordinates must have at least 4 decimal places (e.g. 12.3456).",
+      "  - For GSSS IET Mysuru, latitude will be near 12.3xxx and longitude near 76.6xxx.",
+      "  - NEVER use estimated, guessed, or map-pin-dropped values.",
+      "  - If the GPS reading jumps around, wait 30 seconds for it to stabilise."
+    ],
+
+    "HOW_TO_MEASURE_WALKING_DISTANCES": [
+      "Option A — Google Maps 'Measure distance' tool:",
+      "  1. Open Google Maps and find the campus.",
+      "  2. Right-click the starting building entrance and select 'Measure distance'.",
+      "  3. Click the destination building entrance.",
+      "  4. Google Maps shows the straight-line distance — this is ONLY suitable if",
+      "     the two buildings are connected by a direct, straight path with no turns.",
+      "  5. For paths with bends or turns, trace the full path point by point.",
+      "",
+      "Option B — Walk the path with a fitness app (most accurate for real footpaths):",
+      "  1. Open Strava, MapMyWalk, or Google Fit.",
+      "  2. Start recording at the entrance of Building A.",
+      "  3. Walk the actual footpath to Building B.",
+      "  4. Stop recording and read the distance in metres.",
+      "",
+      "Option C — Phone pedometer (acceptable for short paths):",
+      "  1. Enable the step counter on your phone.",
+      "  2. Walk the path and count the steps.",
+      "  3. Multiply steps by 0.75 metres (average adult stride) to get metres.",
+      "  4. This is less accurate — use Option A or B when possible.",
+      "",
+      "IMPORTANT RULES FOR DISTANCES:",
+      "  - Only measure the WALKING path, not the straight-line distance.",
+      "  - distanceMetres must be a positive number greater than 0.",
+      "  - Each edge is BIDIRECTIONAL by default (you can walk either way).",
+      "  - Only set 'directed: true' for one-way paths like a one-way ramp.",
+      "  - NEVER guess or estimate a distance — wrong distances produce wrong routes."
+    ],
+
+    "LOCATION_ID_RULES": [
+      "The 'id' field is a machine-readable key. Rules:",
+      "  - Use only lowercase letters (a-z), numbers (0-9), and hyphens (-).",
+      "  - No spaces, no uppercase, no underscores, no special characters.",
+      "  - Must be unique — no two locations can share the same id.",
+      "  - Once printed on QR codes, do NOT change an id.",
+      "  - Good examples: 'main-block', 'library', 'lab-block-1', 'admin-office'",
+      "  - Bad examples:  'Main Block', 'lab block', 'library!', 'lab_1'"
+    ],
+
+    "VALID_CATEGORIES": {
+      "EXPLANATION": "The 'category' field must be EXACTLY one of the nine values listed below. Any other value will be rejected by the application.",
+      "VALUES": {
+        "academic":          "Lecture halls, classrooms, department buildings",
+        "administrative":    "Principal's office, accounts, HR, admissions",
+        "library":           "Library and reading rooms",
+        "laboratories":      "Computer labs, science labs, workshops",
+        "food-refreshments": "Canteen, cafeteria, tuck shop, water points",
+        "sports-recreation": "Playground, sports ground, gymnasium, indoor games room",
+        "hostel":            "Student or staff hostel / residence halls",
+        "amenities":         "Toilets, prayer room, health centre, ATM, photocopier",
+        "entrance-parking":  "Main gate, side gates, parking areas, security cabin"
+      }
+    },
+
+    "OPTIONAL_FIELDS_EXPLAINED": {
+      "shortName":   "A short label shown on the map marker tooltip (max 30 characters). If left blank, the full 'name' is used.",
+      "description": "1–3 sentences describing the building, shown in the information card when a user clicks the marker. Max 500 characters.",
+      "imagePath":   "Relative path to a photo of the building (e.g. 'assets/images/main-block.jpg'). Take a photo and save it in the assets/images/ folder. If blank, a placeholder image is used.",
+      "floor":       "Number of floors in the building (a whole number, minimum 1).",
+      "accessible":  "true if the building has wheelchair-accessible entrances and lifts. false if not. Leave blank if you are unsure."
+    },
+
+    "HOW_TO_TRANSFER_VERIFIED_DATA_TO_CAMPUS_DATA_JSON": [
+      "Once you have physically verified all coordinates and distances:",
+      "",
+      "STEP 1 — Open campus-data.json in VS Code.",
+      "          It currently contains: { 'locations': [], 'edges': [] }",
+      "",
+      "STEP 2 — For each verified location in _SURVEY_LOCATIONS below,",
+      "          create a matching object in the 'locations' array of campus-data.json.",
+      "          Copy only the fields shown in the Location format — NOT the survey notes.",
+      "          Remove any entry that still has placeholder text like 'FILL IN'.",
+      "",
+      "STEP 3 — For each verified edge in _SURVEY_EDGES below,",
+      "          create a matching object in the 'edges' array of campus-data.json.",
+      "          Remove any entry that still has a placeholder distance.",
+      "",
+      "STEP 4 — Save campus-data.json.",
+      "",
+      "STEP 5 — Open the application in VS Code Live Server.",
+      "          Open the browser console (F12 → Console).",
+      "          Look for: '[CampusNav] Campus data loaded — X location(s), Y edge(s).'",
+      "          If you see a warning, read it carefully — it names the broken field.",
+      "",
+      "STEP 6 — Test each building marker on the map.",
+      "          Click each marker and confirm the info card shows the correct details.",
+      "",
+      "STEP 7 — Test navigation: select two buildings in the navigation panel",
+      "          and confirm a route is calculated.",
+      "",
+      "DO NOT copy the '_INSTRUCTIONS' block into campus-data.json.",
+      "campus-data.json must contain ONLY 'locations' and 'edges' arrays."
+    ],
+
+    "WARNING": "Every location and edge below is a BLANK TEMPLATE ENTRY. Do not add any entry to campus-data.json until you have personally verified its coordinates or distance on campus."
+
+  },
+
+  "_SURVEY_LOCATIONS": [
+
+    {
+      "_SURVEY_NOTE": "=== TEMPLATE ENTRY — FILL IN WITH REAL DATA BEFORE USING ===",
+      "_STATUS": "NOT VERIFIED",
+
+      "id":          "FILL-IN-hyphenated-lowercase-id",
+      "name":        "FILL IN: Full official name of the building",
+      "shortName":   "FILL IN: Short name (max 30 chars) OR delete this line if not needed",
+      "category":    "FILL IN: Choose one of: academic | administrative | library | laboratories | food-refreshments | sports-recreation | hostel | amenities | entrance-parking",
+      "description": "FILL IN: 1–3 sentences about this building (what departments/facilities it contains, how many floors, etc.) OR delete this line if not needed.",
+      "coordinates": {
+        "lat": "FILL IN: Latitude recorded while standing at the building entrance (e.g. 12.3456)",
+        "lng": "FILL IN: Longitude recorded while standing at the building entrance (e.g. 76.6789)"
+      },
+      "imagePath":   "FILL IN: 'assets/images/your-image-filename.jpg' OR delete this line if no photo yet",
+      "floor":       "FILL IN: Number of floors as a whole number (e.g. 3) OR delete this line if unknown",
+      "accessible":  "FILL IN: true or false OR delete this line if unknown",
+
+      "_HOW_TO_FILL_THIS_ENTRY": [
+        "1. Walk to this building.",
+        "2. Stand at the main entrance.",
+        "3. Open Google Maps and tap your blue location dot.",
+        "4. Copy the latitude and longitude into the coordinates fields above.",
+        "5. Fill in the name, category, and description.",
+        "6. Take a photo of the building and save it in assets/images/.",
+        "7. Change _STATUS to 'VERIFIED — [your name] — [date]'.",
+        "8. When ready, copy just the id/name/shortName/category/description/",
+        "   coordinates/imagePath/floor/accessible fields into campus-data.json.",
+        "   Do NOT copy the _SURVEY_NOTE, _STATUS, or _HOW_TO_FILL_THIS_ENTRY fields."
+      ]
+    },
+
+    {
+      "_SURVEY_NOTE": "=== SECOND TEMPLATE ENTRY — DUPLICATE THIS BLOCK FOR EACH BUILDING ===",
+      "_STATUS": "NOT VERIFIED",
+
+      "id":          "FILL-IN-hyphenated-lowercase-id",
+      "name":        "FILL IN: Full official name of the building",
+      "shortName":   "FILL IN: Short name (max 30 chars) OR delete this line if not needed",
+      "category":    "FILL IN: Choose one of: academic | administrative | library | laboratories | food-refreshments | sports-recreation | hostel | amenities | entrance-parking",
+      "description": "FILL IN: 1–3 sentences about this building.",
+      "coordinates": {
+        "lat": "FILL IN: Latitude",
+        "lng": "FILL IN: Longitude"
+      },
+      "imagePath":   "FILL IN: Path to photo OR delete this line",
+      "floor":       "FILL IN: Number of floors OR delete this line",
+      "accessible":  "FILL IN: true or false OR delete this line"
+    }
+
+  ],
+
+  "_SURVEY_EDGES": [
+
+    {
+      "_SURVEY_NOTE": "=== TEMPLATE EDGE ENTRY — FILL IN WITH REAL MEASURED DATA ===",
+      "_STATUS": "NOT VERIFIED",
+
+      "from":            "FILL IN: id of the building at one end of this path (must match an id in _SURVEY_LOCATIONS)",
+      "to":              "FILL IN: id of the building at the other end of this path (must match an id in _SURVEY_LOCATIONS)",
+      "distanceMetres":  "FILL IN: Real walking distance in metres along the actual footpath (a number, e.g. 85)",
+      "directed":        "FILL IN: false for a normal two-way path (most paths). true only for a one-way path. OR delete this line (defaults to false).",
+
+      "_HOW_TO_FILL_THIS_ENTRY": [
+        "1. Walk from the entrance of building A to the entrance of building B",
+        "   following the actual footpath (not cutting across grass unless that",
+        "   is the normal route students use).",
+        "2. Record the distance using Google Maps 'Measure distance', a fitness",
+        "   app, or a pedometer.",
+        "3. Write the distance in metres as a plain number (e.g. 120, not '120m').",
+        "4. Set 'directed' to false unless this is a one-way path (e.g. a ramp",
+        "   with stairs going one way and a slope the other).",
+        "5. Change _STATUS to 'VERIFIED — [your name] — [date]'.",
+        "6. When ready, copy just the from/to/distanceMetres/directed fields",
+        "   into the edges array in campus-data.json.",
+        "   Do NOT copy the _SURVEY_NOTE, _STATUS, or _HOW_TO_FILL_THIS_ENTRY fields."
+      ]
+    },
+
+    {
+      "_SURVEY_NOTE": "=== SECOND TEMPLATE EDGE — DUPLICATE THIS BLOCK FOR EACH WALKING PATH ===",
+      "_STATUS": "NOT VERIFIED",
+
+      "from":           "FILL IN: id of location A",
+      "to":             "FILL IN: id of location B",
+      "distanceMetres": "FILL IN: Measured distance in metres",
+      "directed":       "FILL IN: false OR delete this line"
+    }
+
+  ],
+
+  "_QUICK_REFERENCE_CAMPUS_DATA_FORMAT": {
+    "_NOTE": "This section shows the EXACT format that campus-data.json expects. Use it as a reference when transferring your verified survey data.",
+
+    "LOCATION_FORMAT": {
+      "id":          "(REQUIRED) Lowercase, hyphens only. Example: 'main-block'",
+      "name":        "(REQUIRED) Full display name. Example: 'Main Academic Block'",
+      "shortName":   "(OPTIONAL) Short label for map markers. Example: 'Main Block'",
+      "category":    "(REQUIRED) Exactly one of the nine category values.",
+      "description": "(OPTIONAL) 1–3 sentences. Max 500 characters.",
+      "coordinates": {
+        "lat": "(REQUIRED) Decimal degrees. Example: 12.3456",
+        "lng": "(REQUIRED) Decimal degrees. Example: 76.6789"
+      },
+      "imagePath":   "(OPTIONAL) Relative path to image. Example: 'assets/images/main-block.jpg'",
+      "floor":       "(OPTIONAL) Integer, minimum 1. Example: 4",
+      "accessible":  "(OPTIONAL) Boolean. Example: true"
+    },
+
+    "EDGE_FORMAT": {
+      "from":           "(REQUIRED) Location id. Example: 'main-block'",
+      "to":             "(REQUIRED) Location id. Example: 'library'",
+      "distanceMetres": "(REQUIRED) Positive number. Example: 120",
+      "directed":       "(OPTIONAL) Boolean, defaults to false."
+    },
+
+    "NINE_VALID_CATEGORIES": [
+      "academic",
+      "administrative",
+      "library",
+      "laboratories",
+      "food-refreshments",
+      "sports-recreation",
+      "hostel",
+      "amenities",
+      "entrance-parking"
+    ],
+
+    "WALKING_TIME_FORMULA": "Math.ceil(distanceMetres / 60) minutes — the app uses this automatically. No action needed from you.",
+
+    "EXAMPLE_OF_A_COMPLETE_CAMPUS_DATA_JSON": {
+      "_NOTE": "This is a GENERIC STRUCTURAL EXAMPLE only. All names, coordinates and distances below are fictional placeholders to show correct format. Do NOT use these values.",
+      "locations": [
+        {
+          "id": "building-a",
+          "name": "Example Building A",
+          "shortName": "Block A",
+          "category": "academic",
+          "description": "Example description of building A.",
+          "coordinates": { "lat": 12.3456, "lng": 76.6789 },
+          "floor": 3,
+          "accessible": true
+        },
+        {
+          "id": "building-b",
+          "name": "Example Building B",
+          "category": "library",
+          "description": "Example description of building B.",
+          "coordinates": { "lat": 12.3461, "lng": 76.6795 }
+        }
+      ],
+      "edges": [
+        {
+          "from": "building-a",
+          "to": "building-b",
+          "distanceMetres": 95
+        }
+      ]
+    }
+  }
+}

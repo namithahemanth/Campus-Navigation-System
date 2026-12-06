@@ -1,0 +1,186 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "campus-data.schema.json",
+  "title": "Campus Navigation Data",
+  "description": "Schema for campus-data.json — the single source of truth for the GSSS IET for Women Campus Navigation System. All building coordinates, categories and walking-path edges must be physically verified on campus before being added.",
+  "type": "object",
+  "required": ["locations", "edges"],
+  "additionalProperties": false,
+
+  "properties": {
+
+    "locations": {
+      "type": "array",
+      "description": "Array of campus buildings, facilities and points of interest. Keep empty until real GPS coordinates have been verified on-site.",
+      "items": {
+        "$ref": "#/definitions/Location"
+      }
+    },
+
+    "edges": {
+      "type": "array",
+      "description": "Array of verified walking-path connections between locations. Each edge represents a real, physically-measured footpath. NEVER add an edge with an estimated or invented distance. Keep empty until real paths are surveyed.",
+      "items": {
+        "$ref": "#/definitions/Edge"
+      }
+    }
+
+  },
+
+  "definitions": {
+
+    "Location": {
+      "type": "object",
+      "title": "Campus Location",
+      "description": "A single building, facility or point of interest on campus.",
+      "required": ["id", "name", "category", "coordinates"],
+      "additionalProperties": false,
+      "properties": {
+
+        "id": {
+          "type": "string",
+          "description": "Unique machine-readable identifier for this location. Used as the key in navigation edges and URL deep-links (e.g. index.html?location=main-block). Must be lowercase, with hyphens instead of spaces. Must be unique across all locations.",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "examples": ["main-block", "library", "admin-office", "canteen-block"]
+        },
+
+        "name": {
+          "type": "string",
+          "description": "Full display name of the location as it should appear in the UI, info cards and QR code labels.",
+          "minLength": 2,
+          "maxLength": 100,
+          "examples": ["Main Academic Block", "Central Library", "Administrative Office", "Canteen"]
+        },
+
+        "shortName": {
+          "type": "string",
+          "description": "Optional abbreviated name for compact displays such as map marker labels or narrow sidebar items. If omitted, the full name is used.",
+          "maxLength": 30,
+          "examples": ["Main Block", "Library", "Admin", "Canteen"]
+        },
+
+        "category": {
+          "type": "string",
+          "description": "Category of the location. Used for colour-coded map markers and the nine category filter chips in the sidebar. Must be one of the nine defined values exactly.",
+          "enum": [
+            "academic",
+            "administrative",
+            "library",
+            "laboratories",
+            "food-refreshments",
+            "sports-recreation",
+            "hostel",
+            "amenities",
+            "entrance-parking"
+          ],
+          "examples": ["academic", "library", "food-refreshments"]
+        },
+
+        "description": {
+          "type": "string",
+          "description": "Optional short description of the building or facility shown in the building information card. Keep to 1–3 sentences.",
+          "maxLength": 500,
+          "examples": ["Houses the Computer Science, Electronics and Electrical Engineering departments across four floors."]
+        },
+
+        "coordinates": {
+          "type": "object",
+          "description": "GPS coordinates of the building entrance or centre point. Must be real, on-site verified coordinates. Do NOT use estimated or map-pin-dropped values.",
+          "required": ["lat", "lng"],
+          "additionalProperties": false,
+          "properties": {
+            "lat": {
+              "type": "number",
+              "description": "Latitude in decimal degrees (WGS84). Must be a real, verified GPS reading within the campus boundary.",
+              "minimum": -90,
+              "maximum": 90,
+              "examples": [12.3115]
+            },
+            "lng": {
+              "type": "number",
+              "description": "Longitude in decimal degrees (WGS84). Must be a real, verified GPS reading within the campus boundary.",
+              "minimum": -180,
+              "maximum": 180,
+              "examples": [76.6194]
+            }
+          }
+        },
+
+        "imagePath": {
+          "type": "string",
+          "description": "Optional relative path to a photograph of the building, relative to the project root (e.g. 'assets/images/main-block.jpg'). If omitted or empty, a generic placeholder image is used in the info card.",
+          "examples": ["assets/images/main-block.jpg", "assets/images/library.jpg"]
+        },
+
+        "floor": {
+          "type": "integer",
+          "description": "Optional number of floors in the building. Used as an informational detail in the info card.",
+          "minimum": 1,
+          "maximum": 50,
+          "examples": [1, 2, 4]
+        },
+
+        "accessible": {
+          "type": "boolean",
+          "description": "Optional flag indicating whether the building has wheelchair-accessible entrances and facilities. Displayed as an accessibility indicator in the info card.",
+          "examples": [true, false]
+        },
+
+        "isJunction": {
+          "type": "boolean",
+          "description": "Optional. If true, this node is an internal walkway junction used for routing and polyline geometry and is excluded from destination search, navigation dropdowns, and QR cards.",
+          "default": false,
+          "examples": [false, true]
+        }
+
+      }
+    },
+
+    "Edge": {
+      "type": "object",
+      "title": "Walking Path Edge",
+      "description": "A verified walking-path connection between two locations. Represents one segment of a footpath. All edges are treated as bidirectional (you can walk either way) unless a future 'directed' field is added. IMPORTANT: distanceMetres must be a physically measured or GPS-traced real distance. Never use an estimated value.",
+      "required": ["from", "to", "distanceMetres"],
+      "additionalProperties": false,
+      "properties": {
+
+        "from": {
+          "type": "string",
+          "description": "The id of the location at one end of this walking path. Must match an id in the locations array.",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "examples": ["main-block", "library"]
+        },
+
+        "to": {
+          "type": "string",
+          "description": "The id of the location at the other end of this walking path. Must match an id in the locations array.",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "examples": ["canteen-block", "admin-office"]
+        },
+
+        "distanceMetres": {
+          "type": "number",
+          "description": "The real, physically-verified walking distance in metres between the two locations along this path. Used as the edge weight in Dijkstra's algorithm. Walking time estimate = Math.ceil(distanceMetres / 60) minutes (60 m/min ≈ 3.6 km/h). Must be greater than zero.",
+          "exclusiveMinimum": 0,
+          "examples": [45, 120, 230]
+        },
+
+        "directed": {
+          "type": "boolean",
+          "description": "Optional. If true, this edge only allows travel from 'from' to 'to' (one-way path, e.g. a one-way ramp or restricted entry). Defaults to false (bidirectional).",
+          "default": false,
+          "examples": [false, true]
+        },
+
+        "estimated": {
+          "type": "boolean",
+          "description": "Optional. If true, distanceMetres is a temporary coordinate-based estimate rather than a physically measured walking distance.",
+          "default": false,
+          "examples": [false, true]
+        }
+
+      }
+    }
+
+  }
+}

@@ -1,0 +1,421 @@
+/*
+ * responsive.css — Mobile and tablet breakpoints
+ * Campus Navigation System
+ * GSSS Institute of Engineering and Technology for Women, Mysuru
+ *
+ * Breakpoints used:
+ *   ≤ 1024px  — Tablet: narrow the sidebar slightly
+ *   ≤  768px  — Mobile: stack layout, bottom-sheet sidebar, FAB
+ *   ≤  480px  — Small mobile: further compress header and panels
+ *
+ * Important: this file only contains OVERRIDES for smaller screens.
+ *            All base styles are in main.css, map.css, components.css.
+ */
+
+
+/* ============================================================
+   TABLET LAYOUT  (≤ 1024px)
+   The two-column layout is preserved, but the sidebar narrows.
+   ============================================================ */
+@media (max-width: 1024px) {
+
+  :root {
+    --sidebar-width: 280px;     /* Narrower sidebar on tablet */
+  }
+
+  .header-college-name {
+    font-size: 10px;            /* Compress the college name text */
+  }
+}
+
+
+/* ============================================================
+   MOBILE LAYOUT  (≤ 768px)
+   - Header compresses: college name hidden, app title shortened
+   - Layout flips to single column: map fills the screen
+   - Sidebar becomes a bottom sheet (slides up from the bottom)
+   - Floating action button (FAB) lets users open the sidebar
+   - Info card and QR panel span full width
+   ============================================================ */
+@media (max-width: 768px) {
+
+  /* --- Header adjustments --- */
+
+  .app-header {
+    padding: 0 var(--space-4);
+  }
+
+  /* Hide the full college name on mobile — too long */
+  .header-college-name {
+    display: none;
+  }
+
+  .header-app-title {
+    font-size: var(--text-base);
+  }
+
+  .header-logo {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+
+
+  /* --- Layout: single column, map fills viewport --- */
+
+  .app-layout {
+    flex-direction: column;
+    height: calc(100vh - var(--header-height));
+    position: relative;
+  }
+
+  /* Map takes the full screen on mobile */
+  .app-map-area {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+
+  #campus-map {
+    width: 100%;
+    height: 100%;
+  }
+
+
+  /* --- Sidebar: bottom sheet behaviour --- */
+
+  .app-sidebar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Bottom sheet takes up 60% of viewport height when open */
+    height: 62vh;
+    max-height: 62vh;
+    width: 100%;
+    min-width: unset;
+    border-right: none;
+    border-top: 2px solid var(--color-gold);
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+    box-shadow: 0 -4px 24px rgba(26, 39, 68, 0.2);
+    z-index: 700;
+    overflow-y: auto;
+    /* Start hidden below the screen */
+    transform: translateY(100%);
+    transition: transform var(--transition-slow);
+  }
+
+  /* When mobile menu is open, sidebar slides up */
+  .app-sidebar.mobile-open {
+    transform: translateY(0);
+  }
+
+  /* Drag handle indicator at the top of the bottom sheet */
+  .app-sidebar::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    background-color: var(--color-border);
+    border-radius: 2px;
+    margin: var(--space-3) auto var(--space-2);
+    flex-shrink: 0;
+  }
+
+
+  /* --- Floating Action Button (FAB) --- */
+  /* Opens the sidebar on mobile. Added by app.js in Sub-Task 2,
+     but styles are defined here so they're ready. */
+
+  .fab-open-sidebar {
+    position: fixed;
+    bottom: var(--space-6);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 650;
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    border: none;
+    border-radius: 999px;
+    padding: var(--space-3) var(--space-6);
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    transition:
+      background-color var(--transition-fast),
+      box-shadow var(--transition-fast),
+      transform var(--transition-fast);
+    /* Gold border accent */
+    border: 2px solid var(--color-gold);
+  }
+
+  .fab-open-sidebar:hover {
+    background-color: var(--color-navy-dark);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Hide FAB when sidebar is open (so it doesn't float above the sheet) */
+  .app-sidebar.mobile-open ~ .fab-open-sidebar,
+  .fab-open-sidebar.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) scale(0.9);
+  }
+
+  /* Compact "View Map" button inside route summary on mobile */
+  .btn-view-map-mobile {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-3);
+    min-height: 36px;
+  }
+
+  /* Compact floating bar above FAB when live tracking or route is active on mobile */
+  .mobile-nav-pill {
+    position: fixed;
+    left: var(--space-3);
+    right: var(--space-3);
+    top: calc(var(--header-height) + 10px);
+    z-index: 640;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    background-color: rgba(26, 39, 68, 0.95);
+    color: var(--color-white);
+    padding: 8px 12px;
+    border-radius: var(--border-radius-md);
+    border: 1.5px solid var(--color-gold);
+    box-shadow: var(--shadow-md);
+    font-size: var(--text-xs);
+  }
+
+  .mobile-nav-pill.hidden {
+    display: none;
+  }
+
+  .mobile-nav-pill-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .mobile-nav-pill-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-pill-btn {
+    background-color: var(--color-gold);
+    color: var(--color-navy);
+    border: none;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 30px;
+  }
+
+  .mobile-nav-pill-btn.is-stop {
+    background-color: #fee2e2;
+    color: #991b1b;
+  }
+
+  /* Show hamburger button in header on mobile */
+  #btn-mobile-menu {
+    display: flex;
+  }
+
+
+  /* --- Building info card: full width on mobile --- */
+
+  .info-card-panel {
+    width: 100%;
+    max-width: 100%;
+    top: auto;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    border-left: none;
+    border-top: 2px solid var(--color-gold);
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+    /* Slide up from the bottom instead of from the right */
+    transform: translateY(100%);
+    transition: transform var(--transition-slow);
+    max-height: 75vh;
+  }
+
+  .info-card-panel.open {
+    transform: translateY(0);
+  }
+
+  .building-facility-item {
+    padding: var(--space-2);
+  }
+
+  .info-card-detail-row {
+    gap: var(--space-2);
+  }
+
+
+  /* --- QR panel: already full-screen, just adjust padding --- */
+
+  .qr-grid {
+    padding: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .qr-panel-header {
+    padding: var(--space-4);
+  }
+
+  .qr-panel-notice {
+    padding: var(--space-3) var(--space-4);
+  }
+
+
+  /* --- Map placeholder card: smaller on mobile --- */
+
+  .map-placeholder-card {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .placeholder-title {
+    font-size: var(--text-lg);
+  }
+}
+
+
+/* ============================================================
+   SMALL MOBILE  (≤ 480px)
+   Further compress elements for very small screens.
+   ============================================================ */
+@media (max-width: 480px) {
+
+  .app-header {
+    padding: 0 var(--space-3);
+  }
+
+  .header-logo {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+
+  .header-app-title {
+    font-size: var(--text-sm);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Narrower QR cards on tiny screens */
+  .qr-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+  /* Compress sidebar section padding */
+  .sidebar-section {
+    padding: var(--space-4) var(--space-4) var(--space-3);
+  }
+
+  /* Category chips: even smaller */
+  .category-chip {
+    font-size: 10px;
+    padding: var(--space-1) var(--space-2);
+    min-height: 32px;
+  }
+
+  /* Keep QR Code admin panel accessible on small mobile viewports */
+  .btn-outline-gold {
+    display: inline-flex;
+    font-size: 11px;
+    padding: var(--space-1) var(--space-2);
+    min-height: 36px;
+  }
+
+  /* Compact route summary spacing on small phones */
+  .route-summary {
+    padding: var(--space-3);
+  }
+
+  .route-stats {
+    gap: var(--space-2);
+  }
+
+  .route-stat-value {
+    font-size: var(--text-md);
+  }
+
+  /* Compact Focus Campus button on narrow mobile viewports */
+  .btn-focus-campus {
+    top: 82px;
+    right: 10px;
+    padding: 6px 9px;
+    font-size: 11px;
+    min-height: 34px;
+  }
+
+  .demo-panel {
+    left: var(--space-2);
+    right: var(--space-2);
+    bottom: 76px;
+    width: auto;
+    padding: var(--space-3);
+  }
+}
+
+
+/* ============================================================
+   PRINT STYLES
+   When printing QR codes from the admin panel.
+   ============================================================ */
+@media print {
+
+  /* Hide everything except the QR grid */
+  .app-header,
+  .app-sidebar,
+  .app-map-area,
+  .info-card-panel,
+  .qr-panel-header,
+  .qr-panel-notice,
+  .qr-url-config,
+  .qr-card-download,
+  .fab-open-sidebar,
+  .btn-focus-campus,
+  .demo-panel {
+    display: none !important;
+  }
+
+  .qr-panel {
+    position: static;
+    transform: none;
+    overflow: visible;
+  }
+
+  .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .qr-card {
+    border: 1px solid #ccc;
+    page-break-inside: avoid;
+  }
+}

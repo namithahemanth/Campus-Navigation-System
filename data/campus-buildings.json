@@ -1,0 +1,355 @@
+{
+  "version": "1.0",
+  "campusName": "GSSS Institute of Engineering and Technology for Women, Mysuru",
+  "notes": "Groups existing locations from campus-data.json into campus buildings and facilities. Unsurveyed building footprints have polygon: null and isApproximate: true. Never treat approximate zones as surveyed footprints.",
+  "buildings": [
+    {
+      "id": "a-block",
+      "name": "A Block",
+      "shortName": "A Block",
+      "category": "academic",
+      "hubId": "a-block",
+      "entranceIds": [
+        "a-block-entrance-1",
+        "a-block-entrance-2",
+        "reception"
+      ],
+      "memberIds": [
+        "a-block",
+        "a-block-entrance-1",
+        "a-block-entrance-2",
+        "reception",
+        "ise-department-2f",
+        "a-block-washroom-2f",
+        "cse-staffroom-2f",
+        "caed-lab-a-block",
+        "a-block-washroom-1f",
+        "cse-department-1f",
+        "administrative-office",
+        "placement-department",
+        "ece-department",
+        "a-block-washroom-gf",
+        "chemistry-department",
+        "computer-centre",
+        "cash-counter",
+        "m-govinda-rao-memorial-hall",
+        "physics-department",
+        "robotics-lab",
+        "ise-staffroom-3f",
+        "a-block-washroom-3f",
+        "meditation-hall",
+        "board-room",
+        "eee-department"
+      ],
+      "indoorZone": "a-block-complex",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "cluster",
+      "labelPriority": "primary",
+      "note": "Approximate zone derived from existing A Block coordinate cluster; building footprint corners not yet surveyed."
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "shortName": "Library",
+      "category": "library",
+      "hubId": "library",
+      "entranceIds": [
+        "a-block-entrance-1",
+        "a-block-entrance-2"
+      ],
+      "memberIds": [
+        "library"
+      ],
+      "indoorZone": "a-block-complex",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "primary",
+      "note": "Approximate single-point zone inside A Block complex; exact Library outline not yet surveyed."
+    },
+    {
+      "id": "b-block",
+      "name": "B Block",
+      "shortName": "B Block",
+      "category": "academic",
+      "hubId": "b-block",
+      "entranceIds": [],
+      "memberIds": [
+        "b-block",
+        "inclusive-technology-incubator",
+        "mathematics-and-mechanical-departments"
+      ],
+      "indoorZone": "b-block",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "cluster",
+      "labelPriority": "primary",
+      "note": "Approximate zone derived from existing B Block points; building footprint corners and entrance coordinates not yet surveyed."
+    },
+    {
+      "id": "c-block",
+      "name": "C Block",
+      "shortName": "C Block",
+      "category": "academic",
+      "hubId": "c-block",
+      "entranceIds": [],
+      "memberIds": [
+        "c-block"
+      ],
+      "indoorZone": "c-block",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "primary",
+      "note": "Approximate single-point zone; building footprint corners and entrance coordinates not yet surveyed."
+    },
+    {
+      "id": "d-block",
+      "name": "D Block",
+      "shortName": "D Block",
+      "category": "academic",
+      "hubId": "d-block",
+      "entranceIds": [],
+      "memberIds": [
+        "d-block",
+        "aiml-department",
+        "mba-department",
+        "aids-department",
+        "google-cloud-lab",
+        "samsung-innovation-campus",
+        "d-block-washroom",
+        "d-block-washroom-3f"
+      ],
+      "indoorZone": "d-block",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "cluster",
+      "labelPriority": "primary",
+      "note": "Approximate zone derived from existing D Block coordinate cluster; building footprint corners and entrance coordinates not yet surveyed."
+    },
+    {
+      "id": "temple",
+      "name": "Temple",
+      "shortName": "Temple",
+      "category": "amenities",
+      "hubId": "temple",
+      "entranceIds": [],
+      "memberIds": [
+        "temple"
+      ],
+      "indoorZone": "temple",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "secondary",
+      "note": "Approximate single-point facility marker."
+    },
+    {
+      "id": "rangamantapa",
+      "name": "Rangamantapa",
+      "shortName": "Rangamantapa",
+      "category": "sports-recreation",
+      "hubId": "rangamantapa",
+      "entranceIds": [],
+      "memberIds": [
+        "rangamantapa"
+      ],
+      "indoorZone": "rangamantapa",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "primary",
+      "note": "Approximate single-point zone; structure footprint not yet surveyed."
+    },
+    {
+      "id": "kaveri-hostel",
+      "name": "Kaveri Hostel",
+      "shortName": "Kaveri Hostel",
+      "category": "hostel",
+      "hubId": "kaveri-hostel",
+      "entranceIds": [],
+      "memberIds": [
+        "kaveri-hostel"
+      ],
+      "indoorZone": "kaveri-hostel",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "primary",
+      "note": "Approximate single-point zone; hostel footprint and entrance not yet surveyed."
+    },
+    {
+      "id": "girls-hostel-office",
+      "name": "Girls Hostel Office",
+      "shortName": "Hostel Office",
+      "category": "hostel",
+      "hubId": "girls-hostel-office",
+      "entranceIds": [],
+      "memberIds": [
+        "girls-hostel-office"
+      ],
+      "indoorZone": "girls-hostel-office",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "secondary",
+      "note": "Approximate single-point zone; building footprint not yet surveyed."
+    },
+    {
+      "id": "ganga-hostel",
+      "name": "Ganga Hostel",
+      "shortName": "Ganga Hostel",
+      "category": "hostel",
+      "hubId": "ganga-hostel",
+      "entranceIds": [],
+      "memberIds": [
+        "ganga-hostel"
+      ],
+      "indoorZone": "ganga-hostel",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "primary",
+      "note": "Approximate single-point zone (Ganga Hostel / Ganga Block are the same building); footprint not yet surveyed."
+    },
+    {
+      "id": "hostel-mess-2",
+      "name": "Hostel Mess 2",
+      "shortName": "Mess 2",
+      "category": "food-refreshments",
+      "hubId": "hostel-mess-2",
+      "entranceIds": [],
+      "memberIds": [
+        "hostel-mess-2"
+      ],
+      "indoorZone": "hostel-mess-2",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "secondary",
+      "note": "Approximate single-point zone; mess building footprint not yet surveyed."
+    },
+    {
+      "id": "yamuna-hostel",
+      "name": "Yamuna Hostel",
+      "shortName": "Yamuna Hostel",
+      "category": "hostel",
+      "hubId": "yamuna-hostel",
+      "entranceIds": [],
+      "memberIds": [
+        "yamuna-hostel"
+      ],
+      "indoorZone": "yamuna-hostel",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "primary",
+      "note": "Approximate single-point zone; hostel footprint and entrance not yet surveyed."
+    },
+    {
+      "id": "sindhu-hostel",
+      "name": "Sindhu Hostel",
+      "shortName": "Sindhu Hostel",
+      "category": "hostel",
+      "hubId": "sindhu-hostel",
+      "entranceIds": [],
+      "memberIds": [
+        "sindhu-hostel"
+      ],
+      "indoorZone": "sindhu-hostel",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "primary",
+      "note": "Approximate single-point zone; hostel footprint and entrance not yet surveyed."
+    },
+    {
+      "id": "basketball-court",
+      "name": "Basketball Court",
+      "shortName": "Basketball Court",
+      "category": "sports-recreation",
+      "hubId": "basketball-court",
+      "entranceIds": [],
+      "memberIds": [
+        "basketball-court"
+      ],
+      "indoorZone": "basketball-court",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "secondary",
+      "note": "Approximate single-point zone; court boundary corners not yet surveyed."
+    },
+    {
+      "id": "canteen",
+      "name": "Canteen",
+      "shortName": "Canteen",
+      "category": "food-refreshments",
+      "hubId": "canteen",
+      "entranceIds": [],
+      "memberIds": [
+        "canteen"
+      ],
+      "indoorZone": "canteen",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "primary",
+      "note": "Approximate single-point zone; canteen footprint and entrance not yet surveyed."
+    },
+    {
+      "id": "architecture-block",
+      "name": "Architecture Block",
+      "shortName": "Architecture Block",
+      "category": "academic",
+      "hubId": "architecture-block",
+      "entranceIds": [],
+      "memberIds": [
+        "architecture-block"
+      ],
+      "indoorZone": "architecture-block",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "primary",
+      "note": "Approximate single-point zone; building footprint and entrance not yet surveyed."
+    },
+    {
+      "id": "parking",
+      "name": "Parking",
+      "shortName": "Parking",
+      "category": "entrance-parking",
+      "hubId": "parking",
+      "entranceIds": [],
+      "memberIds": [
+        "parking"
+      ],
+      "indoorZone": "parking",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "primary",
+      "note": "Approximate single-point zone; parking lot boundary not yet surveyed."
+    },
+    {
+      "id": "college-entrance",
+      "name": "College Entrance",
+      "shortName": "Main Gate",
+      "category": "entrance-parking",
+      "hubId": "college-entrance",
+      "entranceIds": [
+        "college-entrance"
+      ],
+      "memberIds": [
+        "college-entrance"
+      ],
+      "indoorZone": "college-entrance",
+      "polygon": null,
+      "isApproximate": true,
+      "zoneType": "point",
+      "labelPriority": "primary",
+      "note": "Campus main entrance point."
+    }
+  ]
+}

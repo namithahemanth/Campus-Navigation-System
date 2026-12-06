@@ -1,0 +1,933 @@
+{
+  "locations": [
+    {
+      "id": "ise-department-2f",
+      "name": "ISE Department, 2F",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.361611,
+        "lng": 76.628778
+      },
+      "floor": 2
+    },
+    {
+      "id": "a-block-washroom-2f",
+      "name": "A Block washroom, 2F",
+      "category": "amenities",
+      "coordinates": {
+        "lat": 12.361917,
+        "lng": 76.628528
+      },
+      "floor": 2
+    },
+    {
+      "id": "cse-staffroom-2f",
+      "name": "CSE staffroom, 2F",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.362,
+        "lng": 76.628861
+      },
+      "floor": 2
+    },
+    {
+      "id": "caed-lab-a-block",
+      "name": "CAED Lab, A Block",
+      "category": "laboratories",
+      "coordinates": {
+        "lat": 12.361917,
+        "lng": 76.628806
+      }
+    },
+    {
+      "id": "a-block-washroom-1f",
+      "name": "A Block washroom, 1F",
+      "category": "amenities",
+      "coordinates": {
+        "lat": 12.361861,
+        "lng": 76.628611
+      },
+      "floor": 1
+    },
+    {
+      "id": "cse-department-1f",
+      "name": "CSE Department, 1F",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.361583,
+        "lng": 76.628722
+      },
+      "floor": 1
+    },
+    {
+      "id": "administrative-office",
+      "name": "Administrative Office",
+      "category": "administrative",
+      "coordinates": {
+        "lat": 12.361611,
+        "lng": 76.628722
+      }
+    },
+    {
+      "id": "placement-department",
+      "name": "Placement Department",
+      "category": "administrative",
+      "coordinates": {
+        "lat": 12.361639,
+        "lng": 76.628611
+      }
+    },
+    {
+      "id": "ece-department",
+      "name": "ECE Department",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.361861,
+        "lng": 76.628611
+      }
+    },
+    {
+      "id": "a-block-washroom-gf",
+      "name": "A Block washroom, GF",
+      "category": "amenities",
+      "coordinates": {
+        "lat": 12.361861,
+        "lng": 76.628583
+      }
+    },
+    {
+      "id": "chemistry-department",
+      "name": "Chemistry Department",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.362083,
+        "lng": 76.629056
+      }
+    },
+    {
+      "id": "rangamantapa",
+      "name": "Rangamantapa",
+      "category": "sports-recreation",
+      "coordinates": {
+        "lat": 12.361972,
+        "lng": 76.629583
+      }
+    },
+    {
+      "id": "d-block-washroom",
+      "name": "D Block washroom",
+      "category": "amenities",
+      "coordinates": {
+        "lat": 12.361889,
+        "lng": 76.629694
+      }
+    },
+    {
+      "id": "mba-department",
+      "name": "MBA Department",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.36175,
+        "lng": 76.6295
+      }
+    },
+    {
+      "id": "aiml-department",
+      "name": "AIML Department",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.361694,
+        "lng": 76.6295
+      }
+    },
+    {
+      "id": "google-cloud-lab",
+      "name": "Google Cloud Lab",
+      "category": "laboratories",
+      "coordinates": {
+        "lat": 12.361667,
+        "lng": 76.629639
+      }
+    },
+    {
+      "id": "samsung-innovation-campus",
+      "name": "Samsung Innovation Campus",
+      "category": "laboratories",
+      "coordinates": {
+        "lat": 12.361667,
+        "lng": 76.629694
+      }
+    },
+    {
+      "id": "aids-department",
+      "name": "AIDS Department",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.361778,
+        "lng": 76.629528
+      }
+    },
+    {
+      "id": "d-block-washroom-3f",
+      "name": "D Block washroom, 3F",
+      "category": "amenities",
+      "coordinates": {
+        "lat": 12.361722,
+        "lng": 76.629583
+      },
+      "floor": 3
+    },
+    {
+      "id": "inclusive-technology-incubator",
+      "name": "Inclusive Technology Incubator",
+      "category": "laboratories",
+      "coordinates": {
+        "lat": 12.361583,
+        "lng": 76.629528
+      }
+    },
+    {
+      "id": "d-block",
+      "name": "D Block",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.361694,
+        "lng": 76.629306
+      }
+    },
+    {
+      "id": "temple",
+      "name": "Temple",
+      "category": "amenities",
+      "coordinates": {
+        "lat": 12.361639,
+        "lng": 76.629306
+      }
+    },
+    {
+      "id": "mathematics-and-mechanical-departments",
+      "name": "Mathematics and Mechanical Departments",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.361583,
+        "lng": 76.629694
+      }
+    },
+    {
+      "id": "girls-hostel-office",
+      "name": "Girls Hostel Office",
+      "category": "hostel",
+      "coordinates": {
+        "lat": 12.361694,
+        "lng": 76.629722
+      }
+    },
+    {
+      "id": "basketball-court",
+      "name": "Basketball Court",
+      "category": "sports-recreation",
+      "coordinates": {
+        "lat": 12.361694,
+        "lng": 76.629889
+      }
+    },
+    {
+      "id": "ganga-hostel",
+      "name": "Ganga Hostel",
+      "category": "hostel",
+      "coordinates": {
+        "lat": 12.361611,
+        "lng": 76.630028
+      }
+    },
+    {
+      "id": "hostel-mess-2",
+      "name": "Hostel Mess 2",
+      "category": "food-refreshments",
+      "coordinates": {
+        "lat": 12.361583,
+        "lng": 76.630139
+      }
+    },
+    {
+      "id": "yamuna-hostel",
+      "name": "Yamuna Hostel",
+      "category": "hostel",
+      "coordinates": {
+        "lat": 12.361417,
+        "lng": 76.630361
+      }
+    },
+    {
+      "id": "canteen",
+      "name": "Canteen",
+      "category": "food-refreshments",
+      "coordinates": {
+        "lat": 12.361167,
+        "lng": 76.630278
+      }
+    },
+    {
+      "id": "architecture-block",
+      "name": "Architecture Block",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.360917,
+        "lng": 76.630222
+      }
+    },
+    {
+      "id": "sindhu-hostel",
+      "name": "Sindhu Hostel",
+      "category": "hostel",
+      "coordinates": {
+        "lat": 12.360972,
+        "lng": 76.630944
+      }
+    },
+    {
+      "id": "kaveri-hostel",
+      "name": "Kaveri Hostel",
+      "category": "hostel",
+      "coordinates": {
+        "lat": 12.361944,
+        "lng": 76.629889
+      }
+    },
+    {
+      "id": "b-block",
+      "name": "B Block",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.361639,
+        "lng": 76.629417
+      }
+    },
+    {
+      "id": "c-block",
+      "name": "C Block",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.361611,
+        "lng": 76.629306
+      }
+    },
+    {
+      "id": "a-block",
+      "name": "A Block",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.36175,
+        "lng": 76.629194
+      }
+    },
+    {
+      "id": "computer-centre",
+      "name": "Computer Centre",
+      "category": "laboratories",
+      "coordinates": {
+        "lat": 12.361611,
+        "lng": 76.629083
+      }
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "category": "library",
+      "coordinates": {
+        "lat": 12.36175,
+        "lng": 76.628972
+      }
+    },
+    {
+      "id": "cash-counter",
+      "name": "Cash Counter",
+      "category": "administrative",
+      "coordinates": {
+        "lat": 12.361667,
+        "lng": 76.628667
+      }
+    },
+    {
+      "id": "reception",
+      "name": "Reception",
+      "category": "administrative",
+      "coordinates": {
+        "lat": 12.361417,
+        "lng": 76.628667
+      }
+    },
+    {
+      "id": "m-govinda-rao-memorial-hall",
+      "name": "M. Govinda Rao Memorial Hall",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.36175,
+        "lng": 76.629083
+      }
+    },
+    {
+      "id": "physics-department",
+      "name": "Physics Department",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.361889,
+        "lng": 76.628972
+      }
+    },
+    {
+      "id": "robotics-lab",
+      "name": "Robotics Lab",
+      "category": "laboratories",
+      "coordinates": {
+        "lat": 12.361556,
+        "lng": 76.62875
+      }
+    },
+    {
+      "id": "ise-staffroom-3f",
+      "name": "ISE Staffroom, 3F",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.362,
+        "lng": 76.628806
+      },
+      "floor": 3
+    },
+    {
+      "id": "a-block-washroom-3f",
+      "name": "A Block washroom, 3F",
+      "category": "amenities",
+      "coordinates": {
+        "lat": 12.362,
+        "lng": 76.628667
+      },
+      "floor": 3
+    },
+    {
+      "id": "meditation-hall",
+      "name": "Meditation Hall",
+      "category": "amenities",
+      "coordinates": {
+        "lat": 12.361556,
+        "lng": 76.628833
+      }
+    },
+    {
+      "id": "board-room",
+      "name": "Board Room",
+      "category": "administrative",
+      "coordinates": {
+        "lat": 12.361556,
+        "lng": 76.629
+      }
+    },
+    {
+      "id": "eee-department",
+      "name": "EEE Department",
+      "category": "academic",
+      "coordinates": {
+        "lat": 12.361583,
+        "lng": 76.629111
+      }
+    },
+    {
+      "id": "parking",
+      "name": "Parking",
+      "category": "entrance-parking",
+      "coordinates": {
+        "lat": 12.361333,
+        "lng": 76.628611
+      }
+    },
+    {
+      "id": "college-entrance",
+      "name": "College Entrance",
+      "category": "entrance-parking",
+      "coordinates": {
+        "lat": 12.361028,
+        "lng": 76.627583
+      }
+    },
+    {
+      "id": "junction-1",
+      "name": "Junction 1",
+      "category": "amenities",
+      "coordinates": {
+        "lat": 12.361382056672205,
+        "lng": 76.62848023798422
+      },
+      "isJunction": true
+    },
+    {
+      "id": "junction-2",
+      "name": "Junction 2",
+      "category": "amenities",
+      "coordinates": {
+        "lat": 12.36149371968404,
+        "lng": 76.62942167270567
+      },
+      "isJunction": true
+    },
+    {
+      "id": "junction-3",
+      "name": "Junction 3",
+      "category": "amenities",
+      "coordinates": {
+        "lat": 12.361590920187684,
+        "lng": 76.63017389647314
+      },
+      "isJunction": true
+    },
+    {
+      "id": "junction-4",
+      "name": "Junction 4",
+      "category": "amenities",
+      "coordinates": {
+        "lat": 12.360988312291893,
+        "lng": 76.63026100736849
+      },
+      "isJunction": true
+    },
+    {
+      "id": "a-block-entrance-1",
+      "name": "A Block Entrance 1",
+      "category": "entrance-parking",
+      "coordinates": {
+        "lat": 12.36145031409661,
+        "lng": 76.62907729508092
+      }
+    },
+    {
+      "id": "a-block-entrance-2",
+      "name": "A Block Entrance 2",
+      "category": "entrance-parking",
+      "coordinates": {
+        "lat": 12.36169338130423,
+        "lng": 76.6293355823171
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "college-entrance",
+      "to": "junction-1",
+      "distanceMetres": 105,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-1",
+      "to": "reception",
+      "distanceMetres": 21,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-1",
+      "to": "a-block-entrance-1",
+      "distanceMetres": 65,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-1",
+      "to": "a-block-entrance-2",
+      "distanceMetres": 99,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-2",
+      "to": "a-block-entrance-2",
+      "distanceMetres": 24,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-2",
+      "to": "d-block",
+      "distanceMetres": 26,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block-entrance-2",
+      "to": "library",
+      "distanceMetres": 40,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block-entrance-1",
+      "to": "library",
+      "distanceMetres": 35,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-2",
+      "to": "junction-3",
+      "distanceMetres": 82,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-2",
+      "to": "rangamantapa",
+      "distanceMetres": 56,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-3",
+      "to": "kaveri-hostel",
+      "distanceMetres": 50,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-3",
+      "to": "ganga-hostel",
+      "distanceMetres": 16,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-3",
+      "to": "canteen",
+      "distanceMetres": 48,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-3",
+      "to": "junction-4",
+      "distanceMetres": 68,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "ganga-hostel",
+      "to": "canteen",
+      "distanceMetres": 56,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-4",
+      "to": "architecture-block",
+      "distanceMetres": 9,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "canteen",
+      "to": "architecture-block",
+      "distanceMetres": 28,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-4",
+      "to": "sindhu-hostel",
+      "distanceMetres": 74,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "parking",
+      "to": "junction-1",
+      "distanceMetres": 15,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block",
+      "to": "a-block-entrance-1",
+      "distanceMetres": 36,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block",
+      "to": "a-block-entrance-2",
+      "distanceMetres": 17,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block",
+      "to": "library",
+      "distanceMetres": 24,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "reception",
+      "to": "administrative-office",
+      "distanceMetres": 22,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "reception",
+      "to": "placement-department",
+      "distanceMetres": 25,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "reception",
+      "to": "cash-counter",
+      "distanceMetres": 28,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "reception",
+      "to": "cse-department-1f",
+      "distanceMetres": 19,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "reception",
+      "to": "robotics-lab",
+      "distanceMetres": 18,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "reception",
+      "to": "a-block-washroom-gf",
+      "distanceMetres": 50,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block-washroom-gf",
+      "to": "a-block-washroom-1f",
+      "distanceMetres": 3,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block-washroom-1f",
+      "to": "ece-department",
+      "distanceMetres": 1,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block-washroom-1f",
+      "to": "a-block-washroom-2f",
+      "distanceMetres": 11,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block-washroom-2f",
+      "to": "a-block-washroom-3f",
+      "distanceMetres": 18,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block-entrance-1",
+      "to": "meditation-hall",
+      "distanceMetres": 29,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block-entrance-1",
+      "to": "board-room",
+      "distanceMetres": 14,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block-entrance-1",
+      "to": "eee-department",
+      "distanceMetres": 15,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block-entrance-1",
+      "to": "computer-centre",
+      "distanceMetres": 18,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block",
+      "to": "ise-department-2f",
+      "distanceMetres": 48,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "a-block",
+      "to": "m-govinda-rao-memorial-hall",
+      "distanceMetres": 12,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "library",
+      "to": "physics-department",
+      "distanceMetres": 15,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "physics-department",
+      "to": "chemistry-department",
+      "distanceMetres": 23,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "library",
+      "to": "caed-lab-a-block",
+      "distanceMetres": 26,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "caed-lab-a-block",
+      "to": "cse-staffroom-2f",
+      "distanceMetres": 11,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "cse-staffroom-2f",
+      "to": "ise-staffroom-3f",
+      "distanceMetres": 6,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-2",
+      "to": "b-block",
+      "distanceMetres": 16,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-2",
+      "to": "c-block",
+      "distanceMetres": 18,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "c-block",
+      "to": "temple",
+      "distanceMetres": 3,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "b-block",
+      "to": "inclusive-technology-incubator",
+      "distanceMetres": 14,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "b-block",
+      "to": "mathematics-and-mechanical-departments",
+      "distanceMetres": 31,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "d-block",
+      "to": "aiml-department",
+      "distanceMetres": 21,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "d-block",
+      "to": "mba-department",
+      "distanceMetres": 22,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "d-block",
+      "to": "aids-department",
+      "distanceMetres": 26,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "d-block",
+      "to": "google-cloud-lab",
+      "distanceMetres": 36,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "d-block",
+      "to": "samsung-innovation-campus",
+      "distanceMetres": 42,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "d-block",
+      "to": "d-block-washroom",
+      "distanceMetres": 47,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "d-block",
+      "to": "d-block-washroom-3f",
+      "distanceMetres": 30,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-3",
+      "to": "hostel-mess-2",
+      "distanceMetres": 4,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "junction-3",
+      "to": "yamuna-hostel",
+      "distanceMetres": 28,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "kaveri-hostel",
+      "to": "girls-hostel-office",
+      "distanceMetres": 33,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "ganga-hostel",
+      "to": "basketball-court",
+      "distanceMetres": 18,
+      "directed": false,
+      "estimated": true
+    },
+    {
+      "from": "kaveri-hostel",
+      "to": "basketball-court",
+      "distanceMetres": 28,
+      "directed": false,
+      "estimated": true
+    }
+  ]
+}

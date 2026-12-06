@@ -1,0 +1,646 @@
+/*
+ * map.css — Map container, Leaflet overrides, placeholder overlay
+ * Campus Navigation System
+ * GSSS Institute of Engineering and Technology for Women, Mysuru
+ *
+ * Sections:
+ *   1. Map area container (right column of the layout)
+ *   2. Campus map div (Leaflet target)
+ *   3. Leaflet style overrides
+ *   4. Map placeholder overlay (shown when campus data is not configured)
+ *   5. Category marker styles (used by map.js in Sub-Task 3)
+ *   6. Route path styles
+ */
+
+/* ============================================================
+   1. MAP AREA CONTAINER
+   Fills the remaining space to the right of the sidebar.
+   ============================================================ */
+
+.app-map-area {
+  flex: 1;                      /* Grow to fill all space the sidebar doesn't use */
+  position: relative;           /* Needed to position the placeholder overlay */
+  overflow: hidden;
+  background-color: var(--color-off-white);
+}
+
+
+/* ============================================================
+   2. CAMPUS MAP DIV — Leaflet attaches here (Sub-Task 3)
+   ============================================================ */
+
+#campus-map {
+  width: 100%;
+  height: 100%;
+  background-color: #f3f1ec;
+  /* z-index 1 keeps the map below overlays and panels */
+  z-index: 1;
+}
+
+/* Soften road-tile saturation slightly for a clean Google-Maps-inspired look;
+   keep Satellite Imagery untouched. */
+#campus-map:not(.map-has-satellite) .leaflet-tile-pane {
+  filter: saturate(0.88) contrast(1.03) brightness(1.02);
+}
+
+
+/* ============================================================
+   3. LEAFLET STYLE OVERRIDES
+   These small adjustments align Leaflet's built-in controls
+   with the navy/gold design system without breaking functionality.
+   ============================================================ */
+
+/* Zoom control buttons — restyle to match navy theme */
+.leaflet-control-zoom a {
+  background-color: var(--color-navy) !important;
+  color: var(--color-white) !important;
+  border-color: var(--color-navy-mid) !important;
+  font-weight: 600;
+  transition: background-color var(--transition-fast);
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: var(--color-navy-dark) !important;
+  color: var(--color-gold-light) !important;
+}
+
+/* Attribution text — keep small and unobtrusive */
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  padding: 2px 6px !important;
+  border-radius: var(--border-radius-sm) !important;
+}
+
+/* Popup styling — matches the card design */
+.leaflet-popup-content-wrapper {
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--shadow-md) !important;
+  border: 1px solid var(--color-border) !important;
+}
+
+.leaflet-popup-tip-container {
+  margin-top: -1px;
+}
+
+.leaflet-popup-content {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  margin: var(--space-3) var(--space-4) !important;
+}
+
+/* Scale bar — keep readable */
+.leaflet-control-scale-line {
+  font-size: 10px !important;
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-color: var(--color-navy-mid) !important;
+}
+
+
+/* ============================================================
+   4. MAP PLACEHOLDER OVERLAY
+   Covers the map area when campus-data.json has no locations.
+   Dismissed (hidden) once real data is loaded.
+   ============================================================ */
+
+.map-placeholder-overlay {
+  position: absolute;
+  inset: 0;                     /* Covers the full map area */
+  z-index: 500;                 /* Above the map tiles, below header */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Semi-transparent navy tint over the map tiles */
+  background-color: rgba(26, 39, 68, 0.72);
+  backdrop-filter: blur(2px);
+  /* Transition: opacity fades out when data is ready */
+  transition: opacity var(--transition-slow);
+}
+
+/* When JavaScript adds the class 'hidden', the overlay fades away.
+   pointer-events: none ensures the map below is fully interactive
+   even before the CSS transition completes. */
+.map-placeholder-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity var(--transition-slow), visibility var(--transition-slow);
+}
+
+/* White card in the centre of the overlay */
+.map-placeholder-card {
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-10) var(--space-8);
+  max-width: 480px;
+  width: 90%;
+  text-align: center;
+  border-top: 4px solid var(--color-gold);
+}
+
+.placeholder-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+  display: block;
+}
+
+.placeholder-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: var(--space-3);
+}
+
+.placeholder-body {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-base);
+  margin-bottom: var(--space-4);
+}
+
+.placeholder-hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  background-color: var(--color-off-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+/* Small badge at the bottom of the card */
+.placeholder-badge {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  background-color: var(--color-navy);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;         /* Pill shape */
+}
+
+
+/* ============================================================
+   5. CATEGORY MARKER STYLES
+   Custom L.divIcon markers — coloured circles with a category dot.
+   These CSS classes are applied by map.js (Sub-Task 3).
+   ============================================================ */
+
+/* Base marker circle */
+.map-marker {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--color-white);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.map-marker:hover {
+  transform: scale(1.15);
+  box-shadow: var(--shadow-md);
+}
+
+/* Hub & entrance marker refinements (Phase 4) */
+.map-marker-hub {
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid var(--color-gold);
+  box-shadow: var(--shadow-md);
+  font-size: 0.95rem;
+}
+
+.map-marker-block-letter {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-white);
+  letter-spacing: 0.02em;
+}
+
+.map-marker-entrance {
+  border-color: var(--color-gold);
+}
+
+.map-marker-detail {
+  transform: scale(0.84);
+}
+
+.map-marker-detail:hover {
+  transform: scale(1.02);
+}
+
+/* Compact marker scale at overview zoom (< 18) to avoid crowding A/B/C/D/Library */
+.map-zoom-overview .map-marker {
+  transform: scale(0.78);
+}
+
+.map-zoom-overview .map-marker:hover {
+  transform: scale(0.95);
+}
+
+/* Dimmed state — when another marker is highlighted by search */
+.map-marker.dimmed {
+  opacity: 0.35;
+}
+
+/* One colour class per category — references design tokens */
+.map-marker.cat-academic          { background-color: var(--cat-academic); }
+.map-marker.cat-administrative    { background-color: var(--cat-administrative); }
+.map-marker.cat-library           { background-color: var(--cat-library); }
+.map-marker.cat-laboratories      { background-color: var(--cat-laboratories); }
+.map-marker.cat-food-refreshments { background-color: var(--cat-food-refreshments); }
+.map-marker.cat-sports-recreation { background-color: var(--cat-sports-recreation); }
+.map-marker.cat-hostel            { background-color: var(--cat-hostel); }
+.map-marker.cat-amenities         { background-color: var(--cat-amenities); }
+.map-marker.cat-entrance-parking  { background-color: var(--cat-entrance-parking); }
+
+
+/* ============================================================
+   6. ROUTE PATH STYLES
+   The Dijkstra route is drawn as a gold polyline on the map.
+   Leaflet applies these CSS classes to the SVG path element.
+   ============================================================ */
+
+/* Used as options in L.polyline() in navigation.js (Sub-Task 5) */
+/* The actual colour is passed as a Leaflet option, but keeping
+   this here as a reference for the design token value used: */
+/* stroke: var(--color-gold) = #c9a84c */
+/* stroke-width: 5px */
+/* stroke-dasharray: none (solid line) */
+
+
+/* ============================================================
+   7. CAMPUS OVERLAY STYLES (Phase 1)
+   Building zones, walkway nodes, entrance rings, and labels.
+   ============================================================ */
+
+/* Building label pills rendered above zones */
+.campus-zone {
+  cursor: pointer;
+}
+
+.campus-building-label {
+  display: inline-block;
+  transform: translate(-50%, calc(-100% - 22px));
+  white-space: nowrap;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-navy);
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(26, 39, 68, 0.16);
+  text-shadow: 0 0 3px #ffffff, 0 0 6px #ffffff;
+  box-shadow: 0 1px 3px rgba(26, 39, 68, 0.12);
+  pointer-events: none;
+  line-height: 1.35;
+  transition: font-size var(--transition-fast), opacity var(--transition-fast);
+}
+
+.map-has-satellite .campus-building-label {
+  color: var(--color-white);
+  background-color: rgba(17, 27, 48, 0.84);
+  border-color: rgba(201, 168, 76, 0.55);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.map-has-satellite .campus-building-label .approx-tag {
+  color: var(--color-gold-light);
+}
+
+/* Multi-direction placement classes chosen by collision avoidance */
+.campus-building-label.label-pos-top {
+  transform: translate(-50%, calc(-100% - 22px));
+}
+
+.campus-building-label.label-pos-bottom {
+  transform: translate(-50%, 22px);
+}
+
+.campus-building-label.label-pos-right {
+  transform: translate(22px, -50%);
+}
+
+.campus-building-label.label-pos-left {
+  transform: translate(calc(-100% - 22px), -50%);
+}
+
+.campus-building-label.is-detail {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 1px 7px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: var(--color-border);
+}
+
+.map-zoom-overview .campus-building-label {
+  font-size: 10px;
+  padding: 1px 6px;
+}
+
+.map-zoom-detail .campus-building-label:not(.is-detail) {
+  font-size: 11.5px;
+}
+
+.campus-marker-tooltip {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.campus-building-label.is-approx {
+  border-style: dashed;
+  border-color: var(--color-navy-light);
+}
+
+.campus-building-label .approx-tag {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* Tooltip status label inside building zone tooltips */
+.zone-status {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.zone-status.approx {
+  color: var(--color-warning);
+}
+
+.zone-status.verified {
+  color: var(--color-success);
+}
+
+/* Distinct walkway junction marker (diamond) */
+.campus-junction-marker {
+  width: 12px;
+  height: 12px;
+  background-color: var(--color-gold);
+  border: 2px solid var(--color-navy);
+  border-radius: 2px;
+  transform: rotate(45deg);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+/* Distinct entrance highlight ring around entrance markers */
+.campus-entrance-ring {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px dashed var(--color-gold);
+  background-color: rgba(201, 168, 76, 0.14);
+  pointer-events: none;
+}
+
+/* Leaflet layer control alignment with navy/gold theme */
+.leaflet-control-layers {
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--shadow-md) !important;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-text);
+}
+
+.leaflet-control-layers-expanded {
+  padding: var(--space-2) var(--space-3) !important;
+  background-color: var(--color-white) !important;
+  max-width: calc(100vw - 32px);
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.leaflet-control-layers-base::before {
+  content: 'Map Style';
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-navy);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.leaflet-control-layers-separator {
+  margin: 6px 0 !important;
+  border-top-color: var(--color-border) !important;
+}
+
+.leaflet-control-layers-overlays::before {
+  content: 'Campus Layers';
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-navy);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.leaflet-control-layers label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  margin-bottom: 3px;
+  cursor: pointer;
+}
+
+
+/* ============================================================
+   7b. FOCUS CAMPUS CONTROL (Phase 4)
+   Positioned cleanly beneath Leaflet's top-right zoom buttons.
+   ============================================================ */
+
+.btn-focus-campus {
+  position: absolute;
+  top: 84px;
+  right: 10px;
+  z-index: 450;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  min-height: 36px;
+  font-family: var(--font-heading);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-white);
+  background-color: var(--color-navy);
+  border: 1.5px solid var(--color-gold);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-focus-campus:hover {
+  background-color: var(--color-navy-dark);
+  color: var(--color-gold-light);
+}
+
+.btn-focus-campus:active {
+  transform: translateY(1px);
+}
+
+.btn-focus-campus:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.btn-focus-campus.hidden {
+  display: none;
+}
+
+
+/* ============================================================
+   8. PEDESTRIAN ROUTE OVERLAY (Phase 2)
+   Directional arrows, start/destination pins, route waypoints.
+   ============================================================ */
+
+.route-arrow-marker {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.route-arrow-marker svg {
+  display: block;
+  filter: drop-shadow(0 1px 1px rgba(17, 27, 48, 0.55));
+}
+
+.route-arrow-marker.is-outdoor svg path {
+  fill: var(--color-navy);
+  stroke: var(--color-white);
+  stroke-width: 1.2;
+}
+
+.route-arrow-marker.is-indoor svg path {
+  fill: #0d9488;
+  stroke: var(--color-white);
+  stroke-width: 1.2;
+}
+
+/* Route Start & Destination circular badge pins */
+.route-pin {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2.5px solid var(--color-white);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.route-pin-start {
+  background-color: var(--color-success);
+}
+
+.route-pin-end {
+  background-color: var(--color-error);
+}
+
+/* Intermediate junction / waypoint dots along active route */
+.route-pin-junction {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  background-color: var(--color-gold);
+  border: 2px solid var(--color-navy);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.route-pin-waypoint {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  border: 2.5px solid var(--color-navy);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+/* ============================================================
+   9. LIVE GPS LOCATION MARKER & MOBILE NAV PILL
+   ============================================================ */
+
+.live-location-marker {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.live-location-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: rgba(37, 99, 235, 0.35);
+  animation: liveLocationPulse 1.8s ease-out infinite;
+}
+
+.live-location-core {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 5px rgba(17, 27, 48, 0.45);
+}
+
+@keyframes liveLocationPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.mobile-nav-pill {
+  display: none;
+}

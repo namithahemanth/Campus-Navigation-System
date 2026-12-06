@@ -1,0 +1,369 @@
+/*
+ * main.css — Layout, dashboard grid, header, sidebar shell
+ * Campus Navigation System
+ * GSSS Institute of Engineering and Technology for Women, Mysuru
+ *
+ * Sections:
+ *   1. CSS Custom Properties (design tokens)
+ *   2. CSS Reset and base styles
+ *   3. Application header
+ *   4. Two-column layout grid
+ *   5. Sidebar shell
+ *   6. Sidebar section headings and spacing
+ *   7. Utility classes
+ */
+
+/* ============================================================
+   1. CSS CUSTOM PROPERTIES — Design tokens
+      Change these values to retheme the entire application.
+   ============================================================ */
+:root {
+  /* --- Colour palette --- */
+  --color-navy:         #1a2744;   /* Primary brand — dark navy blue */
+  --color-navy-dark:    #111b30;   /* Deeper navy for hover states */
+  --color-navy-mid:     #243358;   /* Mid-weight navy for borders/panels */
+  --color-navy-light:   #2e4070;   /* Lighter navy for card backgrounds */
+  --color-gold:         #c9a84c;   /* Accent gold */
+  --color-gold-light:   #e0c070;   /* Lighter gold for hover */
+  --color-gold-pale:    #f5e9c0;   /* Very pale gold for chip backgrounds */
+  --color-white:        #ffffff;
+  --color-off-white:    #f7f8fa;   /* Page background */
+  --color-border:       #d1d9e6;   /* Subtle border */
+  --color-text:         #1a2744;   /* Main text (navy) */
+  --color-text-muted:   #5a6a8a;   /* Secondary / hint text */
+  --color-success:      #2e7d32;
+  --color-warning:      #e65100;
+  --color-error:        #c62828;
+
+  /* --- Typography --- */
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Poppins', 'Inter', system-ui, sans-serif;
+  --font-mono:    'Courier New', Courier, monospace;
+
+  --text-xs:   0.72rem;   /* 11.5px */
+  --text-sm:   0.825rem;  /* 13.2px */
+  --text-base: 0.9375rem; /* 15px   */
+  --text-md:   1.0625rem; /* 17px   */
+  --text-lg:   1.25rem;   /* 20px   */
+  --text-xl:   1.5rem;    /* 24px   */
+
+  --line-height-base: 1.6;
+  --line-height-tight: 1.3;
+
+  /* --- Spacing scale (multiples of 4px) --- */
+  --space-1:  0.25rem;   /* 4px  */
+  --space-2:  0.5rem;    /* 8px  */
+  --space-3:  0.75rem;   /* 12px */
+  --space-4:  1rem;      /* 16px */
+  --space-5:  1.25rem;   /* 20px */
+  --space-6:  1.5rem;    /* 24px */
+  --space-8:  2rem;      /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+
+  /* --- Sizing --- */
+  --header-height:  64px;
+  --sidebar-width:  340px;
+  --border-radius:  8px;
+  --border-radius-sm: 4px;
+  --border-radius-lg: 12px;
+
+  /* --- Shadows --- */
+  --shadow-sm:  0 1px 3px rgba(26, 39, 68, 0.12);
+  --shadow-md:  0 4px 12px rgba(26, 39, 68, 0.15);
+  --shadow-lg:  0 8px 24px rgba(26, 39, 68, 0.2);
+
+  /* --- Transitions --- */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow:   350ms ease;
+
+  /* --- Category accent colours (used by markers and chips) --- */
+  --cat-academic:          #1565c0;
+  --cat-administrative:    #4a148c;
+  --cat-library:           #2e7d32;
+  --cat-laboratories:      #e65100;
+  --cat-food-refreshments: #c62828;
+  --cat-sports-recreation: #00695c;
+  --cat-hostel:            #6a1b9a;
+  --cat-amenities:         #37474f;
+  --cat-entrance-parking:  #795548;
+}
+
+
+/* ============================================================
+   2. CSS RESET AND BASE STYLES
+   ============================================================ */
+
+/* Box-sizing border-box for every element — makes layout maths easier */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;             /* Sets the rem base */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-off-white);
+  /* Prevent horizontal scroll on mobile */
+  overflow-x: hidden;
+  /* Full viewport height layout */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Remove default list styles where lists are used as UI components */
+ul, ol {
+  list-style: none;
+}
+
+/* Consistent anchor styles */
+a {
+  color: var(--color-gold);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+a:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm);
+}
+
+/* Monospace for code/schema references */
+code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  background-color: rgba(26, 39, 68, 0.08);
+  padding: 2px var(--space-1);
+  border-radius: var(--border-radius-sm);
+  color: var(--color-navy-mid);
+}
+
+/* Headings use Poppins */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+  color: var(--color-navy);
+}
+
+
+/* ============================================================
+   3. APPLICATION HEADER
+   ============================================================ */
+
+.app-header {
+  position: fixed;              /* Sticks to the top of the viewport */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;                /* Floats above the map and sidebar */
+  height: var(--header-height);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  border-bottom: 2px solid rgba(201, 168, 76, 0.4);
+  box-shadow: var(--shadow-md);
+}
+
+/* Left side: logo + college name + app title */
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;                 /* Allows text to truncate on small screens */
+}
+
+.header-logo {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.header-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header-college-name {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-gold-light);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-app-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--color-white);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Right side: action buttons */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* Mobile hamburger button — hidden on desktop, shown at ≤768px by responsive.css */
+#btn-mobile-menu {
+  display: none;
+}
+
+
+/* ============================================================
+   4. TWO-COLUMN LAYOUT GRID
+   The app-layout sits below the fixed header.
+   On desktop: sidebar (320px) | map (remaining width)
+   On mobile:  stacked, handled in responsive.css
+   ============================================================ */
+
+.app-layout {
+  display: flex;
+  flex-direction: row;
+  /* Push content below the fixed header */
+  margin-top: var(--header-height);
+  /* Fill remaining viewport height */
+  height: calc(100vh - var(--header-height));
+  overflow: hidden;             /* Children handle their own scroll */
+}
+
+
+/* ============================================================
+   5. SIDEBAR SHELL
+   ============================================================ */
+
+.app-sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  flex-shrink: 0;
+  background-color: var(--color-white);
+  border-right: 1px solid var(--color-border);
+  overflow-y: auto;             /* Scroll independently of the map */
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  /* Custom scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+/* Webkit scrollbar override */
+.app-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+.app-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.app-sidebar::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 2px;
+}
+
+
+/* ============================================================
+   6. SIDEBAR SECTIONS — Headings, dividers, spacing
+   ============================================================ */
+
+.sidebar-section {
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar-section:last-child {
+  border-bottom: none;
+}
+
+/* Section heading style */
+.sidebar-heading {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-navy);
+  margin-bottom: var(--space-4);
+  /* Gold accent line under heading */
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-gold);
+  display: inline-block;
+}
+
+/* Empty state message — used in search results, nav panel, etc. */
+.empty-state-message {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-base);
+  padding: var(--space-3) 0;
+  text-align: center;
+}
+
+.empty-state-message small {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+
+/* ============================================================
+   7. UTILITY CLASSES
+   ============================================================ */
+
+/* Screen-reader-only text (hidden visually, read by assistive tech) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Text truncation with ellipsis */
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Flex helpers */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
